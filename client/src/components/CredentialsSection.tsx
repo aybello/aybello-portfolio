@@ -92,7 +92,7 @@ export default function CredentialsSection() {
         </FadeUp>
         <FadeUp delay={0.1}>
           <h2
-            className="font-['Syne'] text-4xl md:text-5xl font-bold text-foreground mt-4 mb-16 leading-tight"
+            className="font-['Plus_Jakarta_Sans'] text-4xl md:text-5xl font-bold text-foreground mt-4 mb-16 leading-tight"
             style={{ fontWeight: 800 }}
           >
             Certified. Recognized.
@@ -105,7 +105,7 @@ export default function CredentialsSection() {
           {/* Certifications */}
           <div className="lg:col-span-2">
             <FadeUp delay={0.15}>
-              <h3 className="font-['Syne'] font-semibold text-lg text-foreground mb-6">
+              <h3 className="font-['Plus_Jakarta_Sans'] font-semibold text-lg text-foreground mb-6">
                 Education & Certifications
               </h3>
             </FadeUp>
@@ -122,13 +122,13 @@ export default function CredentialsSection() {
                     <div className="flex items-start gap-3">
                       <div className="mt-0.5 flex-shrink-0">{cert.icon}</div>
                       <div>
-                        <div className="font-['Syne'] font-semibold text-sm text-foreground leading-snug">
+                        <div className="font-['Plus_Jakarta_Sans'] font-semibold text-sm text-foreground leading-snug">
                           {cert.title}
                         </div>
-                        <div className="font-['Outfit'] text-xs text-primary/80 mt-1">
+                        <div className="font-['DM_Sans'] text-xs text-primary/80 mt-1">
                           {cert.issuer}
                         </div>
-                        <div className="font-['Outfit'] text-xs text-muted-foreground mt-1 leading-snug">
+                        <div className="font-['DM_Sans'] text-xs text-muted-foreground mt-1 leading-snug">
                           {cert.detail}
                         </div>
                       </div>
@@ -140,7 +140,7 @@ export default function CredentialsSection() {
 
             {/* Skills */}
             <FadeUp delay={0.5}>
-              <h3 className="font-['Syne'] font-semibold text-lg text-foreground mt-10 mb-5">
+              <h3 className="font-['Plus_Jakarta_Sans'] font-semibold text-lg text-foreground mt-10 mb-5">
                 Skills & Expertise
               </h3>
             </FadeUp>
@@ -149,7 +149,7 @@ export default function CredentialsSection() {
                 {SKILLS.map((skill) => (
                   <span
                     key={skill}
-                    className="px-3 py-1.5 bg-white text-foreground text-xs font-['Outfit'] font-medium rounded-full border border-border hover:border-primary hover:text-primary transition-colors duration-200"
+                    className="px-3 py-1.5 bg-white text-foreground text-xs font-['DM_Sans'] font-medium rounded-full border border-border hover:border-primary hover:text-primary transition-colors duration-200"
                   >
                     {skill}
                   </span>
@@ -161,7 +161,7 @@ export default function CredentialsSection() {
           {/* Awards */}
           <div>
             <FadeUp delay={0.2}>
-              <h3 className="font-['Syne'] font-semibold text-lg text-foreground mb-6">
+              <h3 className="font-['Plus_Jakarta_Sans'] font-semibold text-lg text-foreground mb-6">
                 Awards & Recognition
               </h3>
             </FadeUp>
@@ -172,13 +172,13 @@ export default function CredentialsSection() {
                     <div className="flex items-start gap-3">
                       <div className="mt-0.5 flex-shrink-0">{award.icon}</div>
                       <div>
-                        <div className="font-['Syne'] font-semibold text-sm text-foreground group-hover:text-amber-600 transition-colors leading-snug">
+                        <div className="font-['Plus_Jakarta_Sans'] font-semibold text-sm text-foreground group-hover:text-amber-600 transition-colors leading-snug">
                           {award.title}
                         </div>
-                        <div className="font-['Outfit'] text-xs text-muted-foreground mt-1 leading-snug">
+                        <div className="font-['DM_Sans'] text-xs text-muted-foreground mt-1 leading-snug">
                           {award.org}
                         </div>
-                        <div className="font-['Outfit'] text-xs text-amber-500 font-medium mt-1.5">
+                        <div className="font-['DM_Sans'] text-xs text-amber-500 font-medium mt-1.5">
                           {award.year}
                         </div>
                       </div>
@@ -191,10 +191,10 @@ export default function CredentialsSection() {
             {/* CCPC note */}
             <FadeUp delay={0.55}>
               <div className="mt-6 p-5 bg-primary/5 rounded-xl border border-primary/20">
-                <div className="font-['Syne'] font-semibold text-sm text-foreground mb-2">
+                <div className="font-['Plus_Jakarta_Sans'] font-semibold text-sm text-foreground mb-2">
                   CCPC Incorporated
                 </div>
-                <p className="font-['Outfit'] text-xs text-muted-foreground leading-relaxed">
+                <p className="font-['DM_Sans'] text-xs text-muted-foreground leading-relaxed">
                   All ventures are structured under a Canadian-Controlled Private Corporation,
                   qualifying for the $1.25M Lifetime Capital Gains Exemption on business sale.
                 </p>

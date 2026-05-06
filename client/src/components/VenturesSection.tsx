@@ -95,7 +95,7 @@ export default function VenturesSection() {
         </FadeUp>
         <FadeUp delay={0.1}>
           <h2
-            className="font-['Syne'] text-4xl md:text-5xl font-bold text-foreground mt-4 mb-4 leading-tight"
+            className="font-['Plus_Jakarta_Sans'] text-4xl md:text-5xl font-bold text-foreground mt-4 mb-4 leading-tight"
             style={{ fontWeight: 800 }}
           >
             Three businesses.
@@ -104,7 +104,7 @@ export default function VenturesSection() {
           </h2>
         </FadeUp>
         <FadeUp delay={0.15}>
-          <p className="font-['Outfit'] text-base text-muted-foreground max-w-xl mb-16 leading-relaxed">
+          <p className="font-['DM_Sans'] text-base text-muted-foreground max-w-xl mb-16 leading-relaxed">
             Each venture is built to operate without me at the centre — with systems,
             teams, and technology that scale.
           </p>
@@ -124,7 +124,7 @@ export default function VenturesSection() {
                   <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent" />
                   <div className="absolute top-3 left-3">
                     <span
-                      className={`px-2.5 py-1 text-xs font-['Outfit'] font-medium rounded-full border ${venture.statusColor}`}
+                      className={`px-2.5 py-1 text-xs font-['DM_Sans'] font-medium rounded-full border ${venture.statusColor}`}
                     >
                       {venture.status}
                     </span>
@@ -135,7 +135,7 @@ export default function VenturesSection() {
                 <div className="flex flex-col flex-1 p-6">
                   <div className="flex items-start justify-between mb-2">
                     <h3
-                      className="font-['Syne'] font-bold text-xl text-foreground group-hover:text-primary transition-colors"
+                      className="font-['Plus_Jakarta_Sans'] font-bold text-xl text-foreground group-hover:text-primary transition-colors"
                       style={{ fontWeight: 700 }}
                     >
                       {venture.name}
@@ -150,11 +150,11 @@ export default function VenturesSection() {
                     </a>
                   </div>
 
-                  <p className="font-['Outfit'] text-sm font-medium text-primary mb-3">
+                  <p className="font-['DM_Sans'] text-sm font-medium text-primary mb-3">
                     {venture.tagline}
                   </p>
 
-                  <p className="font-['Outfit'] text-sm text-muted-foreground leading-relaxed mb-5 flex-1">
+                  <p className="font-['DM_Sans'] text-sm text-muted-foreground leading-relaxed mb-5 flex-1">
                     {venture.description}
                   </p>
 
@@ -162,10 +162,10 @@ export default function VenturesSection() {
                   <div className="grid grid-cols-2 gap-3 mb-5">
                     {venture.stats.map((stat) => (
                       <div key={stat.label} className="bg-accent/50 rounded-lg p-3">
-                        <div className="font-['Syne'] font-bold text-sm text-foreground" style={{ fontWeight: 700 }}>
+                        <div className="font-['Plus_Jakarta_Sans'] font-bold text-sm text-foreground" style={{ fontWeight: 700 }}>
                           {stat.value}
                         </div>
-                        <div className="font-['Outfit'] text-xs text-muted-foreground mt-0.5 leading-tight">
+                        <div className="font-['DM_Sans'] text-xs text-muted-foreground mt-0.5 leading-tight">
                           {stat.label}
                         </div>
                       </div>
@@ -177,7 +177,7 @@ export default function VenturesSection() {
                     {venture.tags.map((tag) => (
                       <span
                         key={tag}
-                        className="px-2 py-1 bg-background text-muted-foreground text-xs font-['Outfit'] rounded-md border border-border"
+                        className="px-2 py-1 bg-background text-muted-foreground text-xs font-['DM_Sans'] rounded-md border border-border"
                       >
                         {tag}
                       </span>
@@ -196,10 +196,10 @@ export default function VenturesSection() {
               <TrendingUp size={40} className="text-primary" />
             </div>
             <div>
-              <h3 className="font-['Syne'] font-bold text-xl text-foreground mb-1" style={{ fontWeight: 700 }}>
+              <h3 className="font-['Plus_Jakarta_Sans'] font-bold text-xl text-foreground mb-1" style={{ fontWeight: 700 }}>
                 Building toward financial independence
               </h3>
-              <p className="font-['Outfit'] text-sm text-muted-foreground leading-relaxed">
+              <p className="font-['DM_Sans'] text-sm text-muted-foreground leading-relaxed">
                 AfroPuppyYoga generated $77,756 in Q1 2026 alone — a 293% YoY increase. Echelon Institute
                 is live with 27 courses. TradePrep is 60% built. The goal: multiple cash-flowing assets
                 with APY as the first exit candidate at $750K–$1M.

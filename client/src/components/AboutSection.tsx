@@ -66,7 +66,7 @@ export default function AboutSection() {
 
             <FadeUp delay={0.1}>
               <h2
-                className="font-['Syne'] text-4xl md:text-5xl font-bold text-foreground mt-4 mb-6 leading-tight"
+                className="font-['Plus_Jakarta_Sans'] text-4xl md:text-5xl font-bold text-foreground mt-4 mb-6 leading-tight"
                 style={{ fontWeight: 800 }}
               >
                 Engineer by training.
@@ -76,7 +76,7 @@ export default function AboutSection() {
             </FadeUp>
 
             <FadeUp delay={0.2}>
-              <p className="font-['Outfit'] text-base md:text-lg text-muted-foreground leading-relaxed mb-5">
+              <p className="font-['DM_Sans'] text-base md:text-lg text-muted-foreground leading-relaxed mb-5">
                 I'm Ay Bello — a PMP-certified Product and Operations leader (M.Eng, PMP, CSPO)
                 with a track record of driving transformation at scale. By day, I lead process
                 improvement initiatives at Bell Canada. Outside of that, I build businesses.
@@ -84,7 +84,7 @@ export default function AboutSection() {
             </FadeUp>
 
             <FadeUp delay={0.3}>
-              <p className="font-['Outfit'] text-base md:text-lg text-muted-foreground leading-relaxed mb-8">
+              <p className="font-['DM_Sans'] text-base md:text-lg text-muted-foreground leading-relaxed mb-8">
                 My ventures span wellness events, education technology, and trades certification
                 prep. Each one is built to solve a real problem, operate without me at the
                 centre, and scale. I use he/him pronouns.
@@ -96,7 +96,7 @@ export default function AboutSection() {
                 {["Product Management", "Project Management", "Operations", "EdTech", "AI-Powered Products"].map((tag) => (
                   <span
                     key={tag}
-                    className="px-3 py-1.5 bg-accent text-accent-foreground text-xs font-['Outfit'] font-medium rounded-full border border-border"
+                    className="px-3 py-1.5 bg-accent text-accent-foreground text-xs font-['DM_Sans'] font-medium rounded-full border border-border"
                   >
                     {tag}
                   </span>
@@ -124,11 +124,11 @@ export default function AboutSection() {
                 <div className="flex gap-4 p-4 rounded-xl border border-border hover:border-primary/30 hover:bg-accent/30 transition-all duration-200 group">
                   <div className="text-2xl flex-shrink-0 mt-0.5">{h.icon}</div>
                   <div>
-                    <div className="font-['Syne'] font-semibold text-foreground text-sm group-hover:text-primary transition-colors">
+                    <div className="font-['Plus_Jakarta_Sans'] font-semibold text-foreground text-sm group-hover:text-primary transition-colors">
                       {h.title}
                     </div>
-                    <div className="font-['Outfit'] text-xs text-primary/80 mb-1">{h.subtitle}</div>
-                    <div className="font-['Outfit'] text-sm text-muted-foreground leading-snug">
+                    <div className="font-['DM_Sans'] text-xs text-primary/80 mb-1">{h.subtitle}</div>
+                    <div className="font-['DM_Sans'] text-sm text-muted-foreground leading-snug">
                       {h.desc}
                     </div>
                   </div>

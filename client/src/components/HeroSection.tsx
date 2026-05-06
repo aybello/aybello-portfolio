@@ -86,7 +86,7 @@ export default function HeroSection() {
             transition={{ duration: 0.7, delay: 0.4, ease: [0.22, 1, 0.36, 1] }}
           >
             <h1
-              className="font-['Syne'] text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-extrabold text-foreground leading-[1.05] tracking-tight mb-4"
+              className="font-['Plus_Jakarta_Sans'] text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-extrabold text-foreground leading-[1.05] tracking-tight mb-4"
               style={{ fontWeight: 800 }}
             >
               Ay Bello
@@ -100,7 +100,7 @@ export default function HeroSection() {
             transition={{ duration: 0.6, delay: 0.55 }}
             className="flex items-center gap-3 mb-8"
           >
-            <span className="font-['Outfit'] text-xl sm:text-2xl md:text-3xl text-muted-foreground font-light">
+            <span className="font-['DM_Sans'] text-xl sm:text-2xl md:text-3xl text-muted-foreground font-light">
               Ay Bello —{" "}
             </span>
             <span className="relative inline-block overflow-hidden h-9 sm:h-10 md:h-12">
@@ -111,7 +111,7 @@ export default function HeroSection() {
                   animate={{ y: 0, opacity: 1 }}
                   exit={{ y: -40, opacity: 0 }}
                   transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-                  className="block font-['Syne'] text-xl sm:text-2xl md:text-3xl font-bold text-primary"
+                  className="block font-['Plus_Jakarta_Sans'] text-xl sm:text-2xl md:text-3xl font-bold text-primary"
                   style={{ fontWeight: 700 }}
                 >
                   {ROLES[roleIndex]}
@@ -125,7 +125,7 @@ export default function HeroSection() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.7 }}
-            className="font-['Outfit'] text-base sm:text-lg text-muted-foreground max-w-2xl leading-relaxed mb-10"
+            className="font-['DM_Sans'] text-base sm:text-lg text-muted-foreground max-w-2xl leading-relaxed mb-10"
           >
             Process Improvement Lead at Bell Canada. Founder of{" "}
             <span className="text-foreground font-medium">AfroPuppyYoga</span>,{" "}
@@ -146,7 +146,7 @@ export default function HeroSection() {
                 const el = document.getElementById("ventures");
                 if (el) el.scrollIntoView({ behavior: "smooth" });
               }}
-              className="px-7 py-3.5 bg-primary text-primary-foreground font-['Outfit'] font-medium rounded-full hover:bg-primary/90 transition-all duration-200 hover:shadow-lg hover:shadow-primary/20 hover:-translate-y-0.5"
+              className="px-7 py-3.5 bg-primary text-primary-foreground font-['DM_Sans'] font-medium rounded-full hover:bg-primary/90 transition-all duration-200 hover:shadow-lg hover:shadow-primary/20 hover:-translate-y-0.5"
             >
               View My Work
             </button>
@@ -157,7 +157,7 @@ export default function HeroSection() {
                 const el = document.getElementById("contact");
                 if (el) el.scrollIntoView({ behavior: "smooth" });
               }}
-              className="px-7 py-3.5 border border-border text-foreground font-['Outfit'] font-medium rounded-full hover:border-primary hover:text-primary transition-all duration-200 flex items-center gap-2"
+              className="px-7 py-3.5 border border-border text-foreground font-['DM_Sans'] font-medium rounded-full hover:border-primary hover:text-primary transition-all duration-200 flex items-center gap-2"
             >
               Get in Touch <ExternalLink size={14} />
             </a>
@@ -180,12 +180,12 @@ export default function HeroSection() {
               className="group"
             >
               <div
-                className="font-['Syne'] text-2xl sm:text-3xl font-bold text-foreground group-hover:text-primary transition-colors duration-200"
+                className="font-['Plus_Jakarta_Sans'] text-2xl sm:text-3xl font-bold text-foreground group-hover:text-primary transition-colors duration-200"
                 style={{ fontWeight: 800 }}
               >
                 {stat.value}
               </div>
-              <div className="font-['Outfit'] text-xs text-muted-foreground mt-1 leading-tight">
+              <div className="font-['DM_Sans'] text-xs text-muted-foreground mt-1 leading-tight">
                 {stat.label}
               </div>
             </motion.div>
@@ -201,7 +201,7 @@ export default function HeroSection() {
         onClick={handleScrollDown}
         className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-muted-foreground hover:text-primary transition-colors duration-200 group"
       >
-        <span className="font-['Outfit'] text-xs tracking-widest uppercase">Scroll</span>
+        <span className="font-['DM_Sans'] text-xs tracking-widest uppercase">Scroll</span>
         <motion.div
           animate={{ y: [0, 6, 0] }}
           transition={{ repeat: Infinity, duration: 1.8, ease: "easeInOut" }}

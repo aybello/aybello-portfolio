@@ -77,14 +77,14 @@ export default function ContactSection() {
           </FadeUp>
           <FadeUp delay={0.1}>
             <h2
-              className="font-['Syne'] text-4xl md:text-5xl font-bold text-foreground mt-4 mb-4 leading-tight"
+              className="font-['Plus_Jakarta_Sans'] text-4xl md:text-5xl font-bold text-foreground mt-4 mb-4 leading-tight"
               style={{ fontWeight: 800 }}
             >
               Let's connect.
             </h2>
           </FadeUp>
           <FadeUp delay={0.15}>
-            <p className="font-['Outfit'] text-base text-muted-foreground max-w-lg mb-16 leading-relaxed">
+            <p className="font-['DM_Sans'] text-base text-muted-foreground max-w-lg mb-16 leading-relaxed">
               Whether you're a recruiter, a potential partner, or someone who wants to
               collaborate — I'm happy to hear from you.
             </p>
@@ -98,13 +98,13 @@ export default function ContactSection() {
                   <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mb-4">
                     <Send size={24} className="text-primary" />
                   </div>
-                  <h3 className="font-['Syne'] font-bold text-xl text-foreground mb-2">Message sent!</h3>
-                  <p className="font-['Outfit'] text-sm text-muted-foreground">
+                  <h3 className="font-['Plus_Jakarta_Sans'] font-bold text-xl text-foreground mb-2">Message sent!</h3>
+                  <p className="font-['DM_Sans'] text-sm text-muted-foreground">
                     Your email client should have opened. I'll get back to you soon.
                   </p>
                   <button
                     onClick={() => setSubmitted(false)}
-                    className="mt-6 text-sm font-['Outfit'] text-primary hover:underline"
+                    className="mt-6 text-sm font-['DM_Sans'] text-primary hover:underline"
                   >
                     Send another message
                   </button>
@@ -113,7 +113,7 @@ export default function ContactSection() {
                 <form onSubmit={handleSubmit} className="space-y-5">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                     <div>
-                      <label className="block font-['Outfit'] text-xs font-medium text-foreground mb-2">
+                      <label className="block font-['DM_Sans'] text-xs font-medium text-foreground mb-2">
                         Name
                       </label>
                       <input
@@ -123,11 +123,11 @@ export default function ContactSection() {
                         value={form.name}
                         onChange={handleChange}
                         placeholder="Your name"
-                        className="w-full px-4 py-3 bg-white border border-border rounded-xl font-['Outfit'] text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary transition-all"
+                        className="w-full px-4 py-3 bg-white border border-border rounded-xl font-['DM_Sans'] text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary transition-all"
                       />
                     </div>
                     <div>
-                      <label className="block font-['Outfit'] text-xs font-medium text-foreground mb-2">
+                      <label className="block font-['DM_Sans'] text-xs font-medium text-foreground mb-2">
                         Email
                       </label>
                       <input
@@ -137,19 +137,19 @@ export default function ContactSection() {
                         value={form.email}
                         onChange={handleChange}
                         placeholder="your@email.com"
-                        className="w-full px-4 py-3 bg-white border border-border rounded-xl font-['Outfit'] text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary transition-all"
+                        className="w-full px-4 py-3 bg-white border border-border rounded-xl font-['DM_Sans'] text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary transition-all"
                       />
                     </div>
                   </div>
                   <div>
-                    <label className="block font-['Outfit'] text-xs font-medium text-foreground mb-2">
+                    <label className="block font-['DM_Sans'] text-xs font-medium text-foreground mb-2">
                       Subject
                     </label>
                     <select
                       name="subject"
                       value={form.subject}
                       onChange={handleChange}
-                      className="w-full px-4 py-3 bg-white border border-border rounded-xl font-['Outfit'] text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary transition-all"
+                      className="w-full px-4 py-3 bg-white border border-border rounded-xl font-['DM_Sans'] text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary transition-all"
                     >
                       <option value="">Select a subject</option>
                       <option value="Job Opportunity">Job Opportunity</option>
@@ -160,7 +160,7 @@ export default function ContactSection() {
                     </select>
                   </div>
                   <div>
-                    <label className="block font-['Outfit'] text-xs font-medium text-foreground mb-2">
+                    <label className="block font-['DM_Sans'] text-xs font-medium text-foreground mb-2">
                       Message
                     </label>
                     <textarea
@@ -170,12 +170,12 @@ export default function ContactSection() {
                       onChange={handleChange}
                       rows={5}
                       placeholder="Tell me what's on your mind..."
-                      className="w-full px-4 py-3 bg-white border border-border rounded-xl font-['Outfit'] text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary transition-all resize-none"
+                      className="w-full px-4 py-3 bg-white border border-border rounded-xl font-['DM_Sans'] text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary transition-all resize-none"
                     />
                   </div>
                   <button
                     type="submit"
-                    className="w-full py-3.5 bg-primary text-primary-foreground font-['Outfit'] font-medium rounded-xl hover:bg-primary/90 transition-all duration-200 hover:shadow-lg hover:shadow-primary/20 flex items-center justify-center gap-2"
+                    className="w-full py-3.5 bg-primary text-primary-foreground font-['DM_Sans'] font-medium rounded-xl hover:bg-primary/90 transition-all duration-200 hover:shadow-lg hover:shadow-primary/20 flex items-center justify-center gap-2"
                   >
                     Send Message <Send size={15} />
                   </button>
@@ -189,15 +189,15 @@ export default function ContactSection() {
                 <div className="flex items-start gap-3">
                   <MapPin size={18} className="text-primary mt-0.5 flex-shrink-0" />
                   <div>
-                    <div className="font-['Outfit'] text-sm font-medium text-foreground">Location</div>
-                    <div className="font-['Outfit'] text-sm text-muted-foreground">Kitchener-Waterloo, Ontario, Canada</div>
+                    <div className="font-['DM_Sans'] text-sm font-medium text-foreground">Location</div>
+                    <div className="font-['DM_Sans'] text-sm text-muted-foreground">Kitchener-Waterloo, Ontario, Canada</div>
                   </div>
                 </div>
               </FadeUp>
 
               <FadeUp delay={0.35}>
                 <div>
-                  <h3 className="font-['Syne'] font-semibold text-base text-foreground mb-4">
+                  <h3 className="font-['Plus_Jakarta_Sans'] font-semibold text-base text-foreground mb-4">
                     Find me online
                   </h3>
                   <div className="space-y-3">
@@ -217,8 +217,8 @@ export default function ContactSection() {
                           {link.icon}
                         </div>
                         <div>
-                          <div className="font-['Outfit'] text-xs text-muted-foreground">{link.label}</div>
-                          <div className="font-['Outfit'] text-sm font-medium text-foreground group-hover:text-primary transition-colors">
+                          <div className="font-['DM_Sans'] text-xs text-muted-foreground">{link.label}</div>
+                          <div className="font-['DM_Sans'] text-sm font-medium text-foreground group-hover:text-primary transition-colors">
                             {link.display}
                           </div>
                         </div>
@@ -230,7 +230,7 @@ export default function ContactSection() {
 
               <FadeUp delay={0.5}>
                 <div className="p-5 bg-primary/5 rounded-xl border border-primary/20">
-                  <p className="font-['Outfit'] text-sm text-muted-foreground leading-relaxed">
+                  <p className="font-['DM_Sans'] text-sm text-muted-foreground leading-relaxed">
                     <span className="font-medium text-foreground">Response time:</span> I typically
                     respond within 24–48 hours. For urgent partnership inquiries, please mention
                     that in your subject line.
@@ -246,13 +246,13 @@ export default function ContactSection() {
       <footer className="py-8 border-t border-border bg-background">
         <div className="container">
           <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
-            <div className="font-['Syne'] font-bold text-foreground" style={{ fontWeight: 700 }}>
+            <div className="font-['Plus_Jakarta_Sans'] font-bold text-foreground" style={{ fontWeight: 700 }}>
               Ay Bello
             </div>
-            <div className="font-['Outfit'] text-xs text-muted-foreground text-center">
+            <div className="font-['DM_Sans'] text-xs text-muted-foreground text-center">
               Product Manager · Entrepreneur · Founder · KW, Ontario
             </div>
-            <div className="font-['Outfit'] text-xs text-muted-foreground">
+            <div className="font-['DM_Sans'] text-xs text-muted-foreground">
               © {new Date().getFullYear()} Ay Bello
             </div>
           </div>

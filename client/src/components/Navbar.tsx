@@ -70,7 +70,7 @@ export default function Navbar() {
               className="flex items-center gap-2 group"
             >
               <span
-                className="font-['Syne'] font-800 text-lg tracking-tight text-foreground group-hover:text-primary transition-colors duration-200"
+                className="font-['Plus_Jakarta_Sans'] font-800 text-lg tracking-tight text-foreground group-hover:text-primary transition-colors duration-200"
                 style={{ fontWeight: 800 }}
               >
                 Ay Bello
@@ -86,7 +86,7 @@ export default function Navbar() {
                   <button
                     key={link.href}
                     onClick={() => handleNavClick(link.href)}
-                    className={`relative px-3 py-2 text-sm font-['Outfit'] font-medium transition-colors duration-200 rounded-md ${
+                    className={`relative px-3 py-2 text-sm font-['DM_Sans'] font-medium transition-colors duration-200 rounded-md ${
                       isActive
                         ? "text-primary"
                         : "text-muted-foreground hover:text-foreground"
@@ -108,7 +108,7 @@ export default function Navbar() {
             <div className="hidden md:flex items-center gap-3">
               <a
                 href="mailto:aybello@example.com"
-                className="px-4 py-2 text-sm font-['Outfit'] font-medium bg-primary text-primary-foreground rounded-full hover:bg-primary/90 transition-all duration-200 hover:shadow-md"
+                className="px-4 py-2 text-sm font-['DM_Sans'] font-medium bg-primary text-primary-foreground rounded-full hover:bg-primary/90 transition-all duration-200 hover:shadow-md"
               >
                 Get in Touch
               </a>
@@ -152,14 +152,14 @@ export default function Navbar() {
                 <button
                   key={link.href}
                   onClick={() => handleNavClick(link.href)}
-                  className="text-left px-3 py-3 text-base font-['Outfit'] font-medium text-foreground hover:text-primary hover:bg-accent rounded-lg transition-colors"
+                  className="text-left px-3 py-3 text-base font-['DM_Sans'] font-medium text-foreground hover:text-primary hover:bg-accent rounded-lg transition-colors"
                 >
                   {link.label}
                 </button>
               ))}
               <a
                 href="mailto:aybello@example.com"
-                className="mt-2 px-4 py-3 text-center text-sm font-['Outfit'] font-medium bg-primary text-primary-foreground rounded-full hover:bg-primary/90 transition-colors"
+                className="mt-2 px-4 py-3 text-center text-sm font-['DM_Sans'] font-medium bg-primary text-primary-foreground rounded-full hover:bg-primary/90 transition-colors"
               >
                 Get in Touch
               </a>

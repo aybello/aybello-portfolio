@@ -84,7 +84,7 @@ export default function ExperienceSection() {
         </FadeUp>
         <FadeUp delay={0.1}>
           <h2
-            className="font-['Syne'] text-4xl md:text-5xl font-bold text-foreground mt-4 mb-16 leading-tight"
+            className="font-['Plus_Jakarta_Sans'] text-4xl md:text-5xl font-bold text-foreground mt-4 mb-16 leading-tight"
             style={{ fontWeight: 800 }}
           >
             Where I've built
@@ -108,26 +108,26 @@ export default function ExperienceSection() {
                   <div className="bg-white rounded-2xl border border-border p-6 md:p-7 hover:border-primary/30 hover:shadow-md transition-all duration-300 group">
                     <div className="flex flex-wrap items-start justify-between gap-3 mb-3">
                       <div>
-                        <h3 className="font-['Syne'] font-bold text-foreground text-lg group-hover:text-primary transition-colors">
+                        <h3 className="font-['Plus_Jakarta_Sans'] font-bold text-foreground text-lg group-hover:text-primary transition-colors">
                           {exp.role}
                         </h3>
-                        <div className="font-['Outfit'] text-sm text-muted-foreground mt-0.5">
+                        <div className="font-['DM_Sans'] text-sm text-muted-foreground mt-0.5">
                           {exp.company}
                         </div>
                       </div>
                       <div className="flex items-center gap-2 flex-shrink-0">
                         <span
-                          className={`px-2.5 py-1 text-xs font-['Outfit'] font-medium rounded-full border ${TYPE_COLORS[exp.type] || "bg-gray-50 text-gray-600 border-gray-200"}`}
+                          className={`px-2.5 py-1 text-xs font-['DM_Sans'] font-medium rounded-full border ${TYPE_COLORS[exp.type] || "bg-gray-50 text-gray-600 border-gray-200"}`}
                         >
                           {exp.type}
                         </span>
-                        <span className="font-['Outfit'] text-xs text-muted-foreground">
+                        <span className="font-['DM_Sans'] text-xs text-muted-foreground">
                           {exp.period}
                         </span>
                       </div>
                     </div>
 
-                    <p className="font-['Outfit'] text-sm text-muted-foreground leading-relaxed mb-4">
+                    <p className="font-['DM_Sans'] text-sm text-muted-foreground leading-relaxed mb-4">
                       {exp.description}
                     </p>
 
@@ -135,7 +135,7 @@ export default function ExperienceSection() {
                       {exp.tags.map((tag) => (
                         <span
                           key={tag}
-                          className="px-2.5 py-1 bg-accent text-accent-foreground text-xs font-['Outfit'] rounded-md border border-border"
+                          className="px-2.5 py-1 bg-accent text-accent-foreground text-xs font-['DM_Sans'] rounded-md border border-border"
                         >
                           {tag}
                         </span>

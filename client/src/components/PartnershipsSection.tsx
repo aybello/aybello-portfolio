@@ -66,7 +66,7 @@ export default function PartnershipsSection() {
         </FadeUp>
         <FadeUp delay={0.1}>
           <h2
-            className="font-['Syne'] text-4xl md:text-5xl font-bold text-foreground mt-4 mb-4 leading-tight"
+            className="font-['Plus_Jakarta_Sans'] text-4xl md:text-5xl font-bold text-foreground mt-4 mb-4 leading-tight"
             style={{ fontWeight: 800 }}
           >
             Let's build something
@@ -75,7 +75,7 @@ export default function PartnershipsSection() {
           </h2>
         </FadeUp>
         <FadeUp delay={0.15}>
-          <p className="font-['Outfit'] text-base text-muted-foreground max-w-xl mb-16 leading-relaxed">
+          <p className="font-['DM_Sans'] text-base text-muted-foreground max-w-xl mb-16 leading-relaxed">
             I'm open to partnerships that create real value — for businesses, communities,
             and individuals. Here's where I see the most opportunity.
           </p>
@@ -87,16 +87,16 @@ export default function PartnershipsSection() {
               <div className="group p-7 bg-white rounded-2xl border border-border hover:border-primary/30 hover:shadow-lg transition-all duration-300 h-full flex flex-col">
                 <div className="flex items-center gap-3 mb-4">
                   <div className="p-2.5 bg-accent rounded-xl">{p.icon}</div>
-                  <h3 className="font-['Syne'] font-bold text-lg text-foreground group-hover:text-primary transition-colors" style={{ fontWeight: 700 }}>
+                  <h3 className="font-['Plus_Jakarta_Sans'] font-bold text-lg text-foreground group-hover:text-primary transition-colors" style={{ fontWeight: 700 }}>
                     {p.title}
                   </h3>
                 </div>
-                <p className="font-['Outfit'] text-sm text-muted-foreground leading-relaxed flex-1 mb-5">
+                <p className="font-['DM_Sans'] text-sm text-muted-foreground leading-relaxed flex-1 mb-5">
                   {p.description}
                 </p>
                 <a
                   href={p.href}
-                  className="inline-flex items-center gap-2 text-sm font-['Outfit'] font-medium text-primary hover:text-primary/80 transition-colors group/link"
+                  className="inline-flex items-center gap-2 text-sm font-['DM_Sans'] font-medium text-primary hover:text-primary/80 transition-colors group/link"
                 >
                   {p.cta}
                   <span className="transition-transform duration-200 group-hover/link:translate-x-1">→</span>
@@ -113,17 +113,17 @@ export default function PartnershipsSection() {
               <Mail size={36} className="text-primary-foreground/80" />
             </div>
             <div className="flex-1 text-center md:text-left">
-              <h3 className="font-['Syne'] font-bold text-xl mb-2" style={{ fontWeight: 700 }}>
+              <h3 className="font-['Plus_Jakarta_Sans'] font-bold text-xl mb-2" style={{ fontWeight: 700 }}>
                 Don't see your use case?
               </h3>
-              <p className="font-['Outfit'] text-sm text-primary-foreground/80 leading-relaxed">
+              <p className="font-['DM_Sans'] text-sm text-primary-foreground/80 leading-relaxed">
                 If you have an idea for how we could work together, I'd love to hear it.
                 Reach out directly and let's explore the possibilities.
               </p>
             </div>
             <a
               href="mailto:ay@aybello.com"
-              className="flex-shrink-0 px-6 py-3 bg-white text-primary font-['Outfit'] font-medium rounded-full hover:bg-white/90 transition-colors text-sm whitespace-nowrap"
+              className="flex-shrink-0 px-6 py-3 bg-white text-primary font-['DM_Sans'] font-medium rounded-full hover:bg-white/90 transition-colors text-sm whitespace-nowrap"
             >
               Send a Message
             </a>
