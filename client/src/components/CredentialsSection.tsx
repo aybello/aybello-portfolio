@@ -30,9 +30,9 @@ const CERTIFICATIONS = [
     highlight: false,
   },
   {
-    title: "Environmental Engineering",
+    title: "Bachelor of Engineering (B.Eng)",
     issuer: "Undergraduate Degree",
-    detail: "Foundation in water systems, process engineering, and regulatory compliance",
+    detail: "Foundation in systems thinking, project delivery, and technical operations",
     icon: <GraduationCap size={20} className="text-primary" />,
     highlight: false,
   },
@@ -60,12 +60,12 @@ const AWARDS = [
 ];
 
 const SKILLS = [
-  "Process Improvement", "Lean Six Sigma", "Stakeholder Management",
+  "Product Management", "Project Management", "Process Improvement",
+  "Lean Six Sigma", "Stakeholder Management", "Operational Analytics",
   "React / TypeScript", "Node.js / tRPC", "MySQL / TiDB",
-  "AI Integration", "Stripe Payments", "Product Management",
-  "Water Treatment", "SCADA Systems", "Regulatory Compliance",
-  "Financial Modeling", "Business Strategy", "Team Leadership",
-  "Meta Ads", "Content Strategy", "Operational Analytics",
+  "AI Integration", "Stripe Payments", "Financial Modeling",
+  "Business Strategy", "Team Leadership", "Agile / Scrum",
+  "Meta Ads", "Content Strategy", "Product Roadmapping",
 ];
 
 function FadeUp({ children, delay = 0 }: { children: React.ReactNode; delay?: number }) {

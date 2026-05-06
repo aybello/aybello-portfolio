@@ -77,10 +77,9 @@ export default function AboutSection() {
 
             <FadeUp delay={0.2}>
               <p className="font-['Outfit'] text-base md:text-lg text-muted-foreground leading-relaxed mb-5">
-                I'm Ay Bello — a certified Environmental Engineer (M.Eng, PMP, CSPO) with
-                hands-on experience across municipal water systems in Peel, Durham, and
-                Mississauga. By day, I lead process improvement initiatives at Bell Canada.
-                Outside of that, I build businesses.
+                I'm Ay Bello — a PMP-certified Product and Operations leader (M.Eng, PMP, CSPO)
+                with a track record of driving transformation at scale. By day, I lead process
+                improvement initiatives at Bell Canada. Outside of that, I build businesses.
               </p>
             </FadeUp>
 
@@ -94,7 +93,7 @@ export default function AboutSection() {
 
             <FadeUp delay={0.4}>
               <div className="flex flex-wrap gap-2">
-                {["Environmental Engineering", "Process Improvement", "EdTech", "Wellness Events", "AI-Powered Products"].map((tag) => (
+                {["Product Management", "Project Management", "Operations", "EdTech", "AI-Powered Products"].map((tag) => (
                   <span
                     key={tag}
                     className="px-3 py-1.5 bg-accent text-accent-foreground text-xs font-['Outfit'] font-medium rounded-full border border-border"

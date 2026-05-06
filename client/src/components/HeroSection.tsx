@@ -8,7 +8,7 @@ import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowDown, ExternalLink } from "lucide-react";
 
-const ROLES = ["Engineer", "Entrepreneur", "Founder", "Builder"];
+const ROLES = ["Product Manager", "Entrepreneur", "Founder", "Operator"];
 
 const HERO_BG =
   "https://d2xsxph8kpxj0f.cloudfront.net/310519663446228701/3PfGRmk4vLNvnFkAk9Lyhw/hero-abstract-R44AXE5mqv4FKuAzYZMcxS.webp";
@@ -101,7 +101,7 @@ export default function HeroSection() {
             className="flex items-center gap-3 mb-8"
           >
             <span className="font-['Outfit'] text-xl sm:text-2xl md:text-3xl text-muted-foreground font-light">
-              Environmental{" "}
+              Ay Bello —{" "}
             </span>
             <span className="relative inline-block overflow-hidden h-9 sm:h-10 md:h-12">
               <AnimatePresence mode="wait">

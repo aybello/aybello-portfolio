@@ -250,7 +250,7 @@ export default function ContactSection() {
               Ay Bello
             </div>
             <div className="font-['Outfit'] text-xs text-muted-foreground text-center">
-              Engineer · Entrepreneur · Founder · KW, Ontario
+              Product Manager · Entrepreneur · Founder · KW, Ontario
             </div>
             <div className="font-['Outfit'] text-xs text-muted-foreground">
               © {new Date().getFullYear()} Ay Bello

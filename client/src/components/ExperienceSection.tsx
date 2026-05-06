@@ -44,13 +44,13 @@ const EXPERIENCES = [
     tags: ["EdTech", "SaaS", "Full-Stack Dev", "Trades Education"],
   },
   {
-    role: "Environmental Engineer",
-    company: "Municipal Operations — Peel, Durham & Mississauga",
+    role: "Technical Operations & Project Lead",
+    company: "Municipal Engineering — Peel, Durham & Mississauga",
     period: "Prior",
-    type: "Engineering",
+    type: "Operations",
     description:
-      "Hands-on engineering experience across municipal water and wastewater systems. Applied process control, SCADA systems, and regulatory compliance frameworks. This operational expertise forms the foundation of Echelon Institute's curriculum.",
-    tags: ["Water Engineering", "SCADA", "Regulatory Compliance", "Municipal Ops"],
+      "Led technical operations and project delivery across municipal infrastructure programs. Managed cross-functional stakeholders, coordinated regulatory compliance, and drove process improvements on large-scale public works projects. This operational foundation directly informs how I build and run businesses today.",
+    tags: ["Project Delivery", "Stakeholder Management", "Process Improvement", "Regulatory Compliance"],
   },
 ];
 
@@ -72,7 +72,7 @@ function FadeUp({ children, delay = 0 }: { children: React.ReactNode; delay?: nu
 const TYPE_COLORS: Record<string, string> = {
   "Full-time": "bg-blue-50 text-blue-700 border-blue-200",
   "Venture": "bg-emerald-50 text-emerald-700 border-emerald-200",
-  "Engineering": "bg-amber-50 text-amber-700 border-amber-200",
+  "Operations": "bg-amber-50 text-amber-700 border-amber-200",
 };
 
 export default function ExperienceSection() {
