@@ -19,7 +19,7 @@ const STATS = [
   { value: "$301K+", label: "Annualized Revenue" },
   { value: "3", label: "Active Ventures" },
   { value: "4.0", label: "Master's GPA" },
-  { value: "15K+", label: "Practice Questions Built" },
+  { value: "4.88★", label: "Customer Rating" },
 ];
 
 export default function HeroSection() {
