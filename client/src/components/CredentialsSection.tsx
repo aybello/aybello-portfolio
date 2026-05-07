@@ -9,9 +9,9 @@ import { Award, GraduationCap, BadgeCheck, Trophy } from "lucide-react";
 
 const CERTIFICATIONS = [
   {
-    title: "Master of Engineering (M.Eng)",
-    issuer: "Graduate Studies",
-    detail: "4.0 GPA — In Progress",
+    title: "Master of Digital Transformation & Innovation (MDTI)",
+    issuer: "University of Ottawa",
+    detail: "4.0 GPA — In Progress (Sep 2024 – Sep 2025)",
     icon: <GraduationCap size={20} className="text-primary" />,
     highlight: true,
   },
@@ -30,9 +30,23 @@ const CERTIFICATIONS = [
     highlight: false,
   },
   {
-    title: "Bachelor of Engineering (B.Eng)",
-    issuer: "Undergraduate Degree",
-    detail: "Foundation in systems thinking, project delivery, and technical operations",
+    title: "Lean Six Sigma Black Belt (LSSBB)",
+    issuer: "Process Excellence",
+    detail: "Active Certification",
+    icon: <BadgeCheck size={20} className="text-primary" />,
+    highlight: false,
+  },
+  {
+    title: "LEED AP · EIT · IBM Product Manager",
+    issuer: "Multiple Issuers",
+    detail: "Salesforce Sales Ops · Google Data Analytics · BrainStation PM · Tableau BI Analyst",
+    icon: <BadgeCheck size={20} className="text-primary" />,
+    highlight: false,
+  },
+  {
+    title: "Bachelor of Engineering, Environmental Engineering",
+    issuer: "University of Guelph",
+    detail: "Co-op program — foundation in systems thinking, project delivery, and technical operations",
     icon: <GraduationCap size={20} className="text-primary" />,
     highlight: false,
   },
@@ -61,11 +75,11 @@ const AWARDS = [
 
 const SKILLS = [
   "Product Management", "Project Management", "Process Improvement",
-  "Lean Six Sigma", "Stakeholder Management", "Operational Analytics",
-  "React / TypeScript", "Node.js / tRPC", "MySQL / TiDB",
-  "AI Integration", "Stripe Payments", "Financial Modeling",
-  "Business Strategy", "Team Leadership", "Agile / Scrum",
-  "Meta Ads", "Content Strategy", "Product Roadmapping",
+  "Lean Six Sigma Black Belt", "Stakeholder Management", "Power BI / Tableau",
+  "React / TypeScript", "Node.js / tRPC", "SQL / MySQL",
+  "AI & Generative AI", "Agile / Scrum", "Digital Transformation",
+  "Go-To-Market Strategy", "Team Leadership", "Product Roadmapping",
+  "Jira / Confluence / Notion", "Salesforce / HubSpot", "Stripe / Luma",
 ];
 
 function FadeUp({ children, delay = 0 }: { children: React.ReactNode; delay?: number }) {

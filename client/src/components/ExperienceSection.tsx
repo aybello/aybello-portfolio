@@ -8,49 +8,76 @@ import { useRef } from "react";
 
 const EXPERIENCES = [
   {
-    role: "Process Improvement Lead",
+    role: "Process Improvement Manager, Graduate Leadership Program",
     company: "Bell Canada",
-    period: "2024 — Present",
+    period: "Jan 2025 — Present",
     type: "Full-time",
     description:
-      "Leading service transformation initiatives across Bell's field operations. Designing process improvements, stakeholder engagement frameworks, and operational analytics systems. Spearheading the Eyes in the Field (EITF) program revamp — a field-to-ops feedback loop serving thousands of technicians nationwide.",
-    tags: ["Process Design", "Stakeholder Management", "Analytics", "ServiceNow"],
+      "Leading digital transformation under Eyes in the Field 2.0 — improving field technician safety, productivity, and reporting accuracy. Deployed Power BI dashboards and Microsoft 365 automations reducing manual data entry by 30%. Managing cross-functional projects across Operations, IT, and Data Analytics using Lean Six Sigma and Agile frameworks.",
+    tags: ["Power BI", "Lean Six Sigma", "Agile", "Digital Transformation"],
+  },
+  {
+    role: "Founder & Product Manager",
+    company: "Echelon Institute",
+    period: "Jan 2025 — Present",
+    type: "Venture",
+    description:
+      "Built Canada's first AI-powered certification prep platform for water and wastewater operators. 15,700+ practice questions across 5 provinces. Owned the full product lifecycle: market research, UI/UX, Stripe integration, freemium funnel, and agentic AI tutor. Achieved paying customers within weeks of launch.",
+    tags: ["Product Management", "SaaS", "AI Integration", "Go-To-Market"],
+  },
+  {
+    role: "CEO & Founder",
+    company: "AfroPuppyYoga Inc.",
+    period: "Jan 2024 — Present",
+    type: "Venture",
+    description:
+      "Founded and scaled a multi-location wellness business across Kitchener-Waterloo, Hamilton, and Mississauga — generating $200,000+ in revenue within the first year. Built a cross-functional team of 4, grew Instagram to 10K+ followers, and secured corporate partnerships with Luma-based membership tiers for recurring revenue.",
+    tags: ["Entrepreneurship", "Operations", "Marketing", "Team Leadership"],
   },
   {
     role: "Founder & CEO",
-    company: "AfroPuppyYoga",
-    period: "2023 — Present",
-    type: "Venture",
-    description:
-      "Founded Canada's premier Afrobeats-themed puppy yoga events business. Scaled from 0 to $301K+ annualized revenue across Kitchener-Waterloo and Hamilton. 4.88/5 customer rating across 270 reviews. Building toward a $750K–$1M exit with Oakville as location 3.",
-    tags: ["Entrepreneurship", "Operations", "Marketing", "Team Building"],
-  },
-  {
-    role: "Founder & Builder",
-    company: "Echelon Institute",
-    period: "2025 — Present",
-    type: "Venture",
-    description:
-      "Built Canada's first AI-powered exam prep platform for water and wastewater operators. 15,712 practice questions across 27 courses. Covers Ontario MECP/OWWCO and WPI certification tracks. Live at echeloninstitute.ca with Stripe payments, AI tutor, mock exams, and student dashboards.",
-    tags: ["EdTech", "AI", "Full-Stack Dev", "Curriculum Design"],
-  },
-  {
-    role: "Founder & Builder",
     company: "TradePrep",
     period: "2025 — Present",
     type: "Venture",
     description:
-      "Building a Canadian Power Engineering exam prep platform for SOPEEC certification. Full platform infrastructure complete (React 19, Tailwind 4, tRPC, MySQL). 10 Stripe products. Targeting 750+ questions per paper to outpace the market leader.",
-    tags: ["EdTech", "SaaS", "Full-Stack Dev", "Trades Education"],
+      "Building a Canadian Power Engineering exam prep platform for SOPEEC certification. Full platform infrastructure complete (React 19, Tailwind 4, tRPC, MySQL). Targeting 750+ questions per paper to outpace the market leader.",
+    tags: ["EdTech", "SaaS", "Product Development", "Trades Education"],
   },
   {
-    role: "Technical Operations & Project Lead",
-    company: "Municipal Engineering — Peel, Durham & Mississauga",
-    period: "Prior",
+    role: "Environmental Management Systems Coordinator",
+    company: "Fischer Canada Stainless Steel Inc.",
+    period: "Feb 2023 — Dec 2023",
     type: "Operations",
     description:
-      "Led technical operations and project delivery across municipal infrastructure programs. Managed cross-functional stakeholders, coordinated regulatory compliance, and drove process improvements on large-scale public works projects. This operational foundation directly informs how I build and run businesses today.",
-    tags: ["Project Delivery", "Stakeholder Management", "Process Improvement", "Regulatory Compliance"],
+      "Led ISO 14001 environmental audits achieving 100% compliance across all departments within 6 months. Reduced operational costs by 15% through continuous improvement programs. Trained 150+ employees and managed EMS objectives for a 500+ person facility.",
+    tags: ["ISO 14001", "Continuous Improvement", "Compliance", "Training"],
+  },
+  {
+    role: "Engineering Technologist",
+    company: "City of Mississauga",
+    period: "Feb 2022 — Feb 2023",
+    type: "Operations",
+    description:
+      "Analyzed storm sewer condition data for 200+ miles of infrastructure, prioritizing 100+ repair and maintenance projects for capital planning. Designed construction-ready plans for 15+ drainage projects annually; improved project delivery time by 20% through cross-functional coordination.",
+    tags: ["Capital Planning", "Project Delivery", "Infrastructure", "Cross-functional"],
+  },
+  {
+    role: "Environmental Engineering Specialist",
+    company: "Toyota Motor Manufacturing Canada",
+    period: "Feb 2020 — Jan 2022",
+    type: "Operations",
+    description:
+      "Managed environmental monitoring across all TMMC plant facilities (stormwater, groundwater, noise, VOC). Maintained and audited ISO 14001 EMS for Cambridge and Woodstock plants. Prepared monthly KPI reports and led cross-departmental manager meetings to drive performance improvements.",
+    tags: ["ISO 14001", "KPI Reporting", "Environmental Management", "Manufacturing"],
+  },
+  {
+    role: "Earlier Experience",
+    company: "TRCA · David Schaeffer Engineering · Region of Peel · JACOBS",
+    period: "2016 — 2020",
+    type: "Operations",
+    description:
+      "Environmental Technician at Toronto & Region Conservation Authority (2019–2020) · Site Inspector at David Schaeffer Engineering (2018–2019) · Water Treatment Intern at Region of Peel (2017) · Engineering Intern at JACOBS (2016).",
+    tags: ["Engineering", "Environmental", "Infrastructure", "Government"],
   },
 ];
 
