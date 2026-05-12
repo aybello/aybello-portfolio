@@ -107,7 +107,7 @@ export default function Navbar() {
             {/* CTA */}
             <div className="hidden md:flex items-center gap-3">
               <a
-                href="mailto:aybello@example.com"
+                href="mailto:abello@echeloninstitute.ca"
                 className="px-4 py-2 text-sm font-['DM_Sans'] font-medium bg-primary text-primary-foreground rounded-full hover:bg-primary/90 transition-all duration-200 hover:shadow-md"
               >
                 Get in Touch
@@ -158,7 +158,7 @@ export default function Navbar() {
                 </button>
               ))}
               <a
-                href="mailto:aybello@example.com"
+                href="mailto:abello@echeloninstitute.ca"
                 className="mt-2 px-4 py-3 text-center text-sm font-['DM_Sans'] font-medium bg-primary text-primary-foreground rounded-full hover:bg-primary/90 transition-colors"
               >
                 Get in Touch

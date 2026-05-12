@@ -38,7 +38,7 @@ const PARTNERSHIP_TYPES = [
     description:
       "Open to co-marketing, sponsorships, content collaborations, and strategic introductions across wellness, education, and technology. If you see a fit, reach out directly.",
     cta: "Start a Conversation",
-    href: "mailto:ay@aybello.com",
+    href: "mailto:abello@echeloninstitute.ca",
   },
 ];
 
@@ -122,7 +122,7 @@ export default function PartnershipsSection() {
               </p>
             </div>
             <a
-              href="mailto:ay@aybello.com"
+              href="mailto:abello@echeloninstitute.ca"
               className="flex-shrink-0 px-6 py-3 bg-white text-primary font-['DM_Sans'] font-medium rounded-full hover:bg-white/90 transition-colors text-sm whitespace-nowrap"
             >
               Send a Message

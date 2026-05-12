@@ -29,8 +29,8 @@ const LINKS = [
   {
     icon: <Mail size={18} />,
     label: "Email",
-    href: "mailto:ay@aybello.com",
-    display: "ay@aybello.com",
+    href: "mailto:abello@echeloninstitute.ca",
+    display: "abello@echeloninstitute.ca",
   },
 ];
 
@@ -64,7 +64,7 @@ export default function ContactSection() {
     const body = encodeURIComponent(
       `Name: ${form.name}\nEmail: ${form.email}\n\n${form.message}`
     );
-    window.location.href = `mailto:ay@aybello.com?subject=${subject}&body=${body}`;
+    window.location.href = `mailto:abello@echeloninstitute.ca?subject=${subject}&body=${body}`;
     setSubmitted(true);
   };
 
