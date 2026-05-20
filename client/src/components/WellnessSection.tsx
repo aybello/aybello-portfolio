@@ -17,7 +17,12 @@ const COLLECTIONS = [
     description:
       "Inspired by the timeless stripes of East Africa's kikoi cloth. Woven heritage reimagined for movement, comfort, and everyday wellness.",
     images: [
-      { src: "/manus-storage/wellness-kikoi_7177286f.png", alt: "Kikoi Collection — full lookbook" },
+      { src: "/manus-storage/wellness-kikoi_7177286f.png", alt: "Kikoi Collection — original lookbook" },
+      { src: "/manus-storage/kikoi-dusk-tide-olive_65c1f2d5.png", alt: "Kikoi Dusk Tide — Olive & Rust" },
+      { src: "/manus-storage/kikoi-dusk-tide-navy-blush_0db2b2f4.png", alt: "Kikoi Dusk Tide — Navy & Blush" },
+      { src: "/manus-storage/kikoi-dusk-tide-allblack_7a4a57f9.png", alt: "Kikoi Dusk Tide — All Black" },
+      { src: "/manus-storage/kikoi-dusk-tide-jacket_9ed0e267.png", alt: "Kikoi Collection — Zip Jacket" },
+      { src: "/manus-storage/kikoi-dusk-tide-shorts_272ac760.png", alt: "Kikoi Collection — Shorts Set" },
     ],
     accent: "#8B7355",
   },
