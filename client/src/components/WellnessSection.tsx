@@ -17,8 +17,6 @@ const COLLECTIONS = [
       "Inspired by the timeless stripes of East Africa's kikoi cloth. Woven heritage reimagined for movement, comfort, and everyday wellness.",
     images: [
       { src: "/manus-storage/wellness-kikoi_7177286f.png", alt: "Kikoi Collection — full lookbook" },
-      { src: "https://d2xsxph8kpxj0f.cloudfront.net/310519663446228701/3PfGRmk4vLNvnFkAk9Lyhw/kikoi-new-design-1-A4vVKX5gSdaNtBhQ3VUs9U.webp", alt: "Kikoi Night Coast — navy sports bra & leggings" },
-      { src: "https://d2xsxph8kpxj0f.cloudfront.net/310519663446228701/3PfGRmk4vLNvnFkAk9Lyhw/kikoi-new-design-2-3SYAbh8E2wuQvqTN6anX6K.webp", alt: "Kikoi Dusk Tide — wide-leg yoga set" },
     ],
     accent: "#8B7355",
   },
