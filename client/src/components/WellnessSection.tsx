@@ -22,6 +22,7 @@ const COLLECTIONS = [
       { src: "/manus-storage/kikoi-dusk-tide-jacket_9ed0e267.png", alt: "Kikoi Collection — Zip Jacket" },
       { src: "/manus-storage/kikoi-dusk-tide-shorts_272ac760.png", alt: "Kikoi Collection — Shorts Set" },
       { src: "/manus-storage/kikoi-mauve-set_6d2066b1.png", alt: "Kikoi Collection — Mauve Stripe Set" },
+      { src: "/manus-storage/kikoi-colourways_084a834a.png", alt: "Kikoi Collection — Colourways: Sand, Clay, Ocean Blue, Washed Black" },
     ],
     accent: "#8B7355",
   },
