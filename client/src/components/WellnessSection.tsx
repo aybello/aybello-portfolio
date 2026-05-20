@@ -7,7 +7,16 @@ import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
 import { Sparkles } from "lucide-react";
 
-const COLLECTIONS = [
+type CollectionImage = { src: string; alt: string; wide?: boolean };
+
+const COLLECTIONS: Array<{
+  id: string;
+  name: string;
+  tagline: string;
+  description: string;
+  images: CollectionImage[];
+  accent: string;
+}> = [
   {
     id: "kikoi",
     name: "Kikoi Collection",
@@ -22,7 +31,7 @@ const COLLECTIONS = [
       { src: "/manus-storage/kikoi-dusk-tide-jacket_9ed0e267.png", alt: "Kikoi Collection — Zip Jacket" },
       { src: "/manus-storage/kikoi-dusk-tide-shorts_272ac760.png", alt: "Kikoi Collection — Shorts Set" },
       { src: "/manus-storage/kikoi-mauve-set_6d2066b1.png", alt: "Kikoi Collection — Mauve Stripe Set" },
-      { src: "/manus-storage/kikoi-colourways_084a834a.png", alt: "Kikoi Collection — Colourways: Sand, Clay, Ocean Blue, Washed Black" },
+      { src: "/manus-storage/kikoi-colourways_084a834a.png", alt: "Kikoi Collection — Colourways: Sand, Clay, Ocean Blue, Washed Black", wide: true },
     ],
     accent: "#8B7355",
   },
@@ -129,17 +138,31 @@ function CollectionCard({ collection, index }: { collection: (typeof COLLECTIONS
         {/* Image grid — full width below the text */}
         <div className={`grid ${gridCols} gap-4`}>
           {collection.images.map((img, i) => (
-            <div
-              key={i}
-              className="relative overflow-hidden rounded-2xl aspect-[3/4] shadow-sm group"
-            >
-              <img
-                src={img.src}
-                alt={img.alt}
-                className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/10 to-transparent" />
-            </div>
+            img.wide ? (
+              /* Wide/landscape image — spans all columns, natural aspect ratio */
+              <div
+                key={i}
+                className="col-span-2 md:col-span-3 relative overflow-hidden rounded-2xl shadow-sm group bg-[#F5F3F0]"
+              >
+                <img
+                  src={img.src}
+                  alt={img.alt}
+                  className="w-full h-auto object-contain transition-transform duration-700 group-hover:scale-[1.02]"
+                />
+              </div>
+            ) : (
+              <div
+                key={i}
+                className="relative overflow-hidden rounded-2xl aspect-[3/4] shadow-sm group"
+              >
+                <img
+                  src={img.src}
+                  alt={img.alt}
+                  className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/10 to-transparent" />
+              </div>
+            )
           ))}
         </div>
       </div>
