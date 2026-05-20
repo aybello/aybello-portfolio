@@ -3,9 +3,10 @@
    Design: Quiet Authority — editorial lookbook layout for the
    upcoming African heritage activewear wellness line.
    Collections: Kikoi, Kente, Dashiki, Ankara
+   Layout: Text left/right alternating + uniform image grid (2-col or 3-col)
    ============================================================ */
 import { motion, useInView } from "framer-motion";
-import { useRef, useState } from "react";
+import { useRef } from "react";
 import { Sparkles } from "lucide-react";
 
 const COLLECTIONS = [
@@ -77,6 +78,91 @@ function FadeUp({ children, delay = 0 }: { children: React.ReactNode; delay?: nu
   );
 }
 
+/** Uniform image grid: always equal-height cells, 2-col or 3-col depending on count */
+function ImageGrid({
+  images,
+  accent,
+}: {
+  images: { src: string; alt: string }[];
+  accent: string;
+}) {
+  const count = images.length;
+
+  // 1 image → single portrait card
+  if (count === 1) {
+    return (
+      <div className="w-full max-w-xs mx-auto md:mx-0">
+        <div className="relative overflow-hidden rounded-2xl aspect-[3/4] shadow-md">
+          <img
+            src={images[0].src}
+            alt={images[0].alt}
+            className="w-full h-full object-cover object-top transition-transform duration-700 hover:scale-105"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/15 to-transparent" />
+        </div>
+      </div>
+    );
+  }
+
+  // 2 images → 2-col equal grid
+  if (count === 2) {
+    return (
+      <div className="grid grid-cols-2 gap-3">
+        {images.map((img, i) => (
+          <div
+            key={i}
+            className="relative overflow-hidden rounded-xl aspect-[2/3] shadow-sm group"
+          >
+            <img
+              src={img.src}
+              alt={img.alt}
+              className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
+            />
+          </div>
+        ))}
+      </div>
+    );
+  }
+
+  // 3–4 images → 2-col grid, equal cells
+  if (count <= 4) {
+    return (
+      <div className="grid grid-cols-2 gap-3">
+        {images.map((img, i) => (
+          <div
+            key={i}
+            className="relative overflow-hidden rounded-xl aspect-[3/4] shadow-sm group"
+          >
+            <img
+              src={img.src}
+              alt={img.alt}
+              className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
+            />
+          </div>
+        ))}
+      </div>
+    );
+  }
+
+  // 5–6 images → 3-col grid, equal cells
+  return (
+    <div className="grid grid-cols-3 gap-2">
+      {images.map((img, i) => (
+        <div
+          key={i}
+          className="relative overflow-hidden rounded-xl aspect-[2/3] shadow-sm group"
+        >
+          <img
+            src={img.src}
+            alt={img.alt}
+            className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
+          />
+        </div>
+      ))}
+    </div>
+  );
+}
+
 function CollectionCard({
   collection,
   index,
@@ -84,7 +170,6 @@ function CollectionCard({
   collection: (typeof COLLECTIONS)[0];
   index: number;
 }) {
-  const [hoveredImg, setHoveredImg] = useState<number | null>(null);
   const isEven = index % 2 === 0;
 
   return (
@@ -92,65 +177,14 @@ function CollectionCard({
       <div
         className={`flex flex-col ${
           isEven ? "md:flex-row" : "md:flex-row-reverse"
-        } gap-8 md:gap-12 items-center mb-20 md:mb-28`}
+        } gap-10 md:gap-16 items-center mb-20 md:mb-28`}
       >
-        {/* Image grid */}
+        {/* Image grid — always 50% width on desktop */}
         <div className="w-full md:w-1/2">
-          {collection.images.length === 1 ? (
-            <div className="relative overflow-hidden rounded-2xl aspect-[3/4] max-w-sm mx-auto md:mx-0">
-              <img
-                src={collection.images[0].src}
-                alt={collection.images[0].alt}
-                className="w-full h-full object-cover object-top transition-transform duration-700 hover:scale-105"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent" />
-            </div>
-          ) : collection.images.length === 2 ? (
-            <div className="grid grid-cols-2 gap-3">
-              {collection.images.map((img, i) => (
-                <div
-                  key={i}
-                  className={`relative overflow-hidden rounded-xl ${
-                    i === 0 ? "aspect-[2/3]" : "aspect-[2/3] mt-8"
-                  }`}
-                  onMouseEnter={() => setHoveredImg(i)}
-                  onMouseLeave={() => setHoveredImg(null)}
-                >
-                  <img
-                    src={img.src}
-                    alt={img.alt}
-                    className={`w-full h-full object-cover object-top transition-transform duration-700 ${
-                      hoveredImg === i ? "scale-105" : "scale-100"
-                    }`}
-                  />
-                </div>
-              ))}
-            </div>
-          ) : (
-            <div className="grid grid-cols-3 gap-2">
-              {collection.images.map((img, i) => (
-                <div
-                  key={i}
-                  className={`relative overflow-hidden rounded-xl ${
-                    i === 0 ? "col-span-2 aspect-[3/4]" : "aspect-[2/3]"
-                  } ${i === 3 ? "col-span-2" : ""}`}
-                  onMouseEnter={() => setHoveredImg(i)}
-                  onMouseLeave={() => setHoveredImg(null)}
-                >
-                  <img
-                    src={img.src}
-                    alt={img.alt}
-                    className={`w-full h-full object-cover object-top transition-transform duration-700 ${
-                      hoveredImg === i ? "scale-105" : "scale-100"
-                    }`}
-                  />
-                </div>
-              ))}
-            </div>
-          )}
+          <ImageGrid images={collection.images} accent={collection.accent} />
         </div>
 
-        {/* Text */}
+        {/* Text — always 50% width on desktop */}
         <div className="w-full md:w-1/2 space-y-4">
           <div
             className="inline-block px-3 py-1 rounded-full text-xs font-['DM_Sans'] font-semibold tracking-widest uppercase"
@@ -167,14 +201,23 @@ function CollectionCard({
           <p className="font-['DM_Sans'] text-base text-muted-foreground leading-relaxed max-w-md">
             {collection.description}
           </p>
-          <div className="flex items-center gap-2 pt-2">
-            <div
-              className="w-8 h-0.5 rounded-full"
-              style={{ backgroundColor: collection.accent }}
-            />
-            <span className="font-['DM_Sans'] text-sm text-muted-foreground">
-              Coming Soon
+          {/* Piece count badge */}
+          <div className="flex items-center gap-3 pt-1">
+            <span
+              className="text-xs font-['DM_Sans'] font-semibold px-2.5 py-1 rounded-full"
+              style={{ backgroundColor: `${collection.accent}15`, color: collection.accent }}
+            >
+              {collection.images.length} {collection.images.length === 1 ? "piece" : "pieces"}
             </span>
+            <div className="flex items-center gap-2">
+              <div
+                className="w-6 h-0.5 rounded-full"
+                style={{ backgroundColor: collection.accent }}
+              />
+              <span className="font-['DM_Sans'] text-sm text-muted-foreground">
+                Coming Soon
+              </span>
+            </div>
           </div>
         </div>
       </div>
