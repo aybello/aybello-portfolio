@@ -1,9 +1,7 @@
 /* ============================================================
    COMPONENT: WellnessSection
-   Design: Quiet Authority — editorial lookbook layout for the
-   upcoming African heritage activewear wellness line.
-   Collections: Kikoi, Kente, Dashiki, Ankara
-   Layout: Text left/right alternating + uniform image grid (2-col or 3-col)
+   Design: Quiet Authority — editorial lookbook layout
+   Layout: Collection name/text on top, large image grid below
    ============================================================ */
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
@@ -83,147 +81,64 @@ function FadeUp({ children, delay = 0 }: { children: React.ReactNode; delay?: nu
   );
 }
 
-/** Uniform image grid: always equal-height cells, 2-col or 3-col depending on count */
-function ImageGrid({
-  images,
-  accent,
-}: {
-  images: { src: string; alt: string }[];
-  accent: string;
-}) {
-  const count = images.length;
-
-  // 1 image → single portrait card
-  if (count === 1) {
-    return (
-      <div className="w-full max-w-xs mx-auto md:mx-0">
-        <div className="relative overflow-hidden rounded-2xl aspect-[3/4] shadow-md">
-          <img
-            src={images[0].src}
-            alt={images[0].alt}
-            className="w-full h-full object-cover object-top transition-transform duration-700 hover:scale-105"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/15 to-transparent" />
-        </div>
-      </div>
-    );
-  }
-
-  // 2 images → 2-col equal grid
-  if (count === 2) {
-    return (
-      <div className="grid grid-cols-2 gap-3">
-        {images.map((img, i) => (
-          <div
-            key={i}
-            className="relative overflow-hidden rounded-xl aspect-[2/3] shadow-sm group"
-          >
-            <img
-              src={img.src}
-              alt={img.alt}
-              className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
-            />
-          </div>
-        ))}
-      </div>
-    );
-  }
-
-  // 3–4 images → 2-col grid, equal cells
-  if (count <= 4) {
-    return (
-      <div className="grid grid-cols-2 gap-3">
-        {images.map((img, i) => (
-          <div
-            key={i}
-            className="relative overflow-hidden rounded-xl aspect-[3/4] shadow-sm group"
-          >
-            <img
-              src={img.src}
-              alt={img.alt}
-              className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
-            />
-          </div>
-        ))}
-      </div>
-    );
-  }
-
-  // 5–6 images → 3-col grid, equal cells
-  return (
-    <div className="grid grid-cols-3 gap-2">
-      {images.map((img, i) => (
-        <div
-          key={i}
-          className="relative overflow-hidden rounded-xl aspect-[2/3] shadow-sm group"
-        >
-          <img
-            src={img.src}
-            alt={img.alt}
-            className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
-          />
-        </div>
-      ))}
-    </div>
-  );
-}
-
-function CollectionCard({
-  collection,
-  index,
-}: {
-  collection: (typeof COLLECTIONS)[0];
-  index: number;
-}) {
-  const isEven = index % 2 === 0;
+function CollectionCard({ collection, index }: { collection: (typeof COLLECTIONS)[0]; index: number }) {
+  const count = collection.images.length;
+  // Choose columns: 1→1col, 2→2col, 3-4→2col, 5-6→3col
+  const gridCols =
+    count === 1 ? "grid-cols-1" :
+    count === 2 ? "grid-cols-2" :
+    count <= 4  ? "grid-cols-2 md:grid-cols-2" :
+                  "grid-cols-2 md:grid-cols-3";
 
   return (
     <FadeUp delay={0.1 + index * 0.1}>
-      <div
-        className={`flex flex-col ${
-          isEven ? "md:flex-row" : "md:flex-row-reverse"
-        } gap-10 md:gap-16 items-center mb-20 md:mb-28`}
-      >
-        {/* Image grid — always 50% width on desktop */}
-        <div className="w-full md:w-1/2">
-          <ImageGrid images={collection.images} accent={collection.accent} />
-        </div>
-
-        {/* Text — always 50% width on desktop */}
-        <div className="w-full md:w-1/2 space-y-4">
+      <div className="mb-20 md:mb-28">
+        {/* Collection header — full width, text on top */}
+        <div className="mb-8">
           <div
-            className="inline-block px-3 py-1 rounded-full text-xs font-['DM_Sans'] font-semibold tracking-widest uppercase"
+            className="inline-block px-3 py-1 rounded-full text-xs font-['DM_Sans'] font-semibold tracking-widest uppercase mb-3"
             style={{ backgroundColor: `${collection.accent}18`, color: collection.accent }}
           >
             {collection.tagline}
           </div>
           <h3
-            className="font-['Plus_Jakarta_Sans'] text-3xl md:text-4xl font-bold text-foreground leading-tight"
+            className="font-['Plus_Jakarta_Sans'] text-3xl md:text-4xl font-bold text-foreground leading-tight mb-3"
             style={{ fontWeight: 800 }}
           >
             {collection.name}
           </h3>
-          <p className="font-['DM_Sans'] text-base text-muted-foreground leading-relaxed max-w-md">
+          <p className="font-['DM_Sans'] text-base text-muted-foreground leading-relaxed max-w-2xl">
             {collection.description}
           </p>
-          {/* Piece count badge */}
-          <div className="flex items-center gap-3 pt-1">
+          <div className="flex items-center gap-3 mt-4">
             <span
               className="text-xs font-['DM_Sans'] font-semibold px-2.5 py-1 rounded-full"
               style={{ backgroundColor: `${collection.accent}15`, color: collection.accent }}
             >
-              {collection.images.length} {collection.images.length === 1 ? "piece" : "pieces"}
+              {count} {count === 1 ? "piece" : "pieces"}
             </span>
             <div className="flex items-center gap-2">
-              <div
-                className="w-6 h-0.5 rounded-full"
-                style={{ backgroundColor: collection.accent }}
-              />
-              <span className="font-['DM_Sans'] text-sm text-muted-foreground">
-                Coming Soon
-              </span>
+              <div className="w-6 h-0.5 rounded-full" style={{ backgroundColor: collection.accent }} />
+              <span className="font-['DM_Sans'] text-sm text-muted-foreground">Coming Soon</span>
             </div>
           </div>
+        </div>
+
+        {/* Image grid — full width below the text */}
+        <div className={`grid ${gridCols} gap-4`}>
+          {collection.images.map((img, i) => (
+            <div
+              key={i}
+              className="relative overflow-hidden rounded-2xl aspect-[3/4] shadow-sm group"
+            >
+              <img
+                src={img.src}
+                alt={img.alt}
+                className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/10 to-transparent" />
+            </div>
+          ))}
         </div>
       </div>
     </FadeUp>
@@ -234,7 +149,7 @@ export default function WellnessSection() {
   return (
     <section id="wellness" className="py-24 md:py-32 bg-[#FAFAF8]">
       <div className="container">
-        {/* Header */}
+        {/* Section header */}
         <FadeUp>
           <span className="section-label">Wellness Line</span>
         </FadeUp>
