@@ -31,7 +31,6 @@ const COLLECTIONS: Array<{
       { src: "/manus-storage/kikoi-dusk-tide-jacket_9ed0e267.png", alt: "Kikoi Collection — Zip Jacket" },
       { src: "/manus-storage/kikoi-dusk-tide-shorts_272ac760.png", alt: "Kikoi Collection — Shorts Set" },
       { src: "/manus-storage/kikoi-mauve-set_6d2066b1.png", alt: "Kikoi Collection — Mauve Stripe Set" },
-      { src: "https://d2xsxph8kpxj0f.cloudfront.net/310519663446228701/3PfGRmk4vLNvnFkAk9Lyhw/kikoi-ocean-blue-design-fHB5nN6jffUAQK44fwte7z.webp", alt: "Kikoi Collection — Ocean Blue" },
       { src: "/manus-storage/kikoi-colourways_084a834a.png", alt: "Kikoi Collection — Colourways: Sand, Clay, Ocean Blue, Washed Black", wide: true },
     ],
     accent: "#8B7355",
