@@ -12,6 +12,7 @@ import VenturesSection from "@/components/VenturesSection";
 import CredentialsSection from "@/components/CredentialsSection";
 import PartnershipsSection from "@/components/PartnershipsSection";
 import WellnessSection from "@/components/WellnessSection";
+import WorkSection from "@/components/WorkSection";
 import ContactSection from "@/components/ContactSection";
 
 export default function Home() {
@@ -22,6 +23,7 @@ export default function Home() {
       <AboutSection />
       <ExperienceSection />
       <VenturesSection />
+      <WorkSection />
       <WellnessSection />
       <CredentialsSection />
       <PartnershipsSection />
