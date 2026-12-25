@@ -7,6 +7,8 @@ import {
   Play,
   Plus,
 } from "lucide-react";
+import WellnessSection from "@/components/WellnessSection";
+import Recognition from "@/components/Recognition";
 import Career from "@/components/Career";
 import VentureStories from "@/components/VentureStories";
 import Waterworks from "@/components/Waterworks";
@@ -115,7 +117,11 @@ export default function Home() {
         </a>
         <nav aria-label="Main">
           <a href="#work">Work</a>
-          <a href="#background">Background</a>
+          <a href="#wellness">Lookbook</a>
+          <a className="ay-recognition-link" href="#recognition">
+            Recognition
+          </a>
+          <a href="#background">About</a>
           <a href="#contact">Contact</a>
         </nav>
         <a
@@ -162,6 +168,8 @@ export default function Home() {
           <h2 id="work-title">Selected work</h2>
           <VentureStories />
         </section>
+        <WellnessSection />
+        <Recognition />
         <Career />
       </main>
       <footer className="ay-footer" id="contact">

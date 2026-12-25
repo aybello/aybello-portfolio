@@ -67,16 +67,6 @@ export default function Career() {
             <li>Lean Six Sigma Black Belt</li>
             <li>LEED Accredited Professional</li>
           </ul>
-          <h3>Recognition</h3>
-          <p>
-            I won the NextGen Pitch Bootcamp and the Brothers Who Care LEGUP Den
-            business pitch competition.
-          </p>
-          <h3>Past clients</h3>
-          <p>
-            Through AfroPuppyYoga, I’ve worked with Manulife, Wilfrid Laurier
-            University and Manitoba Ringette on private wellness events.
-          </p>
         </div>
       </div>
     </section>

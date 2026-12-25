@@ -1,0 +1,224 @@
+.ay-wellness {
+  border-block: 1px solid var(--rule);
+  padding: clamp(44px, 5vw, 76px) 0;
+}
+.ay-book-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin: 12px 0 36px;
+  gap: 30px;
+}
+.ay-book-heading h2,
+.ay-recognition h2 {
+  font-size: clamp(38px, 4.75vw, 68px);
+  letter-spacing: -0.065em;
+}
+.ay-book-heading p {
+  max-width: 49%;
+  color: var(--mute);
+  font-size: 17px;
+}
+.ay-covers {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(12px, 1.5vw, 24px);
+}
+.ay-cover {
+  text-align: left;
+}
+.ay-cover-frame {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 2/3;
+  background: #e9ddd0;
+  border-radius: 7px;
+}
+.ay-cover-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 20%;
+  transition: transform 0.45s;
+}
+.ay-cover-frame span {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  background: var(--paper);
+  transition:
+    color 0.2s,
+    background 0.2s;
+}
+.ay-cover-frame svg {
+  width: 16px;
+}
+.ay-cover-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+.ay-cover-label b {
+  font-size: clamp(20px, 2.1vw, 30px);
+  font-weight: 620;
+  letter-spacing: -0.055em;
+  line-height: 1.2;
+}
+.ay-cover-label span,
+.ay-viewer-info b {
+  font:
+    500 12px/1.6 ui-monospace,
+    monospace;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--mute);
+}
+.ay-cover:is(:focus-visible, :hover) .ay-cover-frame span,
+.ay-viewer button:hover {
+  color: white;
+  background: var(--black);
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .ay-cover:hover img {
+    transform: scale(1.038);
+  }
+}
+html:has(.ay-viewer[open]) {
+  overflow: hidden;
+}
+.ay-viewer {
+  background: var(--paper);
+  color: var(--black);
+  width: min(1024px, 94vw);
+  max-width: 100vw;
+  height: min(94dvh, 1150px);
+  max-height: 100dvh;
+  margin: auto;
+  border: 0;
+  padding: 0;
+  border-radius: 12px;
+}
+.ay-viewer::backdrop {
+  background: rgb(10 23 21 / 85%);
+}
+.ay-viewer-inner {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  height: 100%;
+}
+.ay-viewer-head,
+.ay-viewer-info {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 24px;
+  gap: 12px;
+}
+.ay-viewer-head {
+  font-size: 19px;
+  font-weight: 650;
+  letter-spacing: -0.043em;
+}
+.ay-viewer-head span {
+  color: var(--teal);
+}
+.ay-viewer button {
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--rule);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+.ay-viewer button svg {
+  width: 20px;
+}
+.ay-viewer-photo {
+  background: #eee9e2;
+  min-height: 0;
+}
+.ay-viewer-photo img {
+  object-fit: contain;
+  width: 100%;
+  height: 100%;
+}
+.ay-viewer-info {
+  text-align: center;
+  min-height: 94px;
+}
+.ay-viewer-info b {
+  color: var(--teal);
+  font-weight: 600;
+}
+.ay-viewer-info p {
+  font-size: 15px;
+  line-height: 1.4;
+}
+@media (max-width: 850px) {
+  .ay-book-heading {
+    display: block;
+    margin-bottom: 22px;
+  }
+  .ay-book-heading p {
+    max-width: 56ch;
+    font-size: 16px;
+    margin-top: 16px;
+  }
+  .ay-covers {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 23px;
+  }
+}
+@media (max-width: 600px) {
+  .ay-cover-label {
+    align-items: start;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .ay-cover-frame span {
+    width: 30px;
+    height: 30px;
+    right: 7px;
+    bottom: 7px;
+  }
+  .ay-viewer {
+    width: 100%;
+    height: 100dvh;
+    border-radius: 0;
+  }
+  .ay-viewer-head,
+  .ay-viewer-info {
+    padding: 12px;
+    gap: 8px;
+  }
+  .ay-viewer-head {
+    font-size: 16px;
+  }
+  .ay-viewer-info {
+    min-height: 128px;
+    padding-bottom: max(12px, env(safe-area-inset-bottom));
+  }
+  .ay-viewer-info p {
+    font-size: 13px;
+  }
+}
+@media (max-height: 480px) {
+  .ay-viewer-info,
+  .ay-viewer-head {
+    min-height: 0;
+    padding-block: 4px;
+  }
+  .ay-viewer-info p {
+    font-size: 13px;
+  }
+}
