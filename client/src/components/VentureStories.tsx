@@ -17,7 +17,7 @@ const stories: Story[] = [
   {
     id: "echelon",
     title: "Echelon Institute",
-    category: "Founder · Operator education",
+    category: "Founder & CEO · Operator education",
     intro:
       "As a water treatment intern, I learned how much easier it is to understand a process when you can see the equipment at work.",
     detail:
@@ -36,7 +36,7 @@ const stories: Story[] = [
   {
     id: "afropuppyyoga",
     title: "AfroPuppyYoga",
-    category: "Founder · Wellness & events",
+    category: "Founder & CEO · Since January 2024",
     intro:
       "I wanted a yoga class where the music mattered as much as the movement. We practise to Afrobeats and Caribbean music while puppies wander between the mats.",
     detail:
@@ -58,7 +58,7 @@ const stories: Story[] = [
   {
     id: "tradeprep",
     title: "TradePrep",
-    category: "In development · Power engineering",
+    category: "Founder & CEO · In development",
     intro:
       "I’m building a study platform for Canadian power engineers. Candidates can start with a specific SOPEEC exam paper and practise calculations with a formula sheet.",
     detail: "",
@@ -68,7 +68,7 @@ const stories: Story[] = [
   {
     id: "fluffy-glaze",
     title: "Fluffy Glaze",
-    category: "Client project · Web design",
+    category: "2026 · Client project · Web design",
     intro:
       "I designed a website for an artisan doughnut shop in Kitchener and Guelph. Visitors can browse the menu, find the plant-based collection and order from the right location.",
     detail: "",

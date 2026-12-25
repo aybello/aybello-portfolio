@@ -49,8 +49,7 @@ export default function Career() {
             <div>
               <dt>University of Ottawa</dt>
               <dd>
-                Master of Digital Transformation and Innovation (MDTI) ·
-                Completed
+                Master of Engineering, Engineering Management · Completed
               </dd>
             </div>
             <div>

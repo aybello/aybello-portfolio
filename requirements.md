@@ -1,0 +1,11 @@
+# Portfolio requirements
+
+This light, responsive personal portfolio supports job applications and founder credibility. Apply the refresh supplied in GitHub PR #1, preserving its venture stories, animation, client visuals, recognition and 18-image Wellness Line lookbook.
+
+Keep the completed degree accurate: Master of Engineering, Engineering Management, University of Ottawa. AfroPuppyYoga began in January 2024. Founder venture titles should include Founder & CEO. Fluffy Glaze is client work from 2026. Contact email is abello@echeloninstitute.ca.
+
+Keep the Wellness Line name. Do not introduce ZURI strategy or restore the rejected standalone Ocean Blue tile. Preserve the complete uncropped Kikoi colourway sheet and all approved designs.
+
+The home page must have 3 to 8 relevant meta keywords and a 50 to 160 character meta description. Preserve keyboard access, reduced-motion support, pause controls and mobile layouts.
+
+Review the exact PR commit and run TypeScript, build and relevant runtime checks before saving. Canonical Manus main and the legacy GitHub mirror must retain both histories. Automatic publication is enabled in existing project configuration.
