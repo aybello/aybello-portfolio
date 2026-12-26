@@ -52,7 +52,7 @@ export function buildStage(
     gym = makeGym(root),
     person = makeFigure(root),
     car = makeCoupe();
-  car.group.position.set(0.977, 0.097, 1.559);
+  car.group.position.set(0.977, 0.097, 2.459);
   car.group.rotation.y = -0.095;
   root.add(car.group);
   const sunDay = new T.Color(0xffedcd),

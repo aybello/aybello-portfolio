@@ -18,7 +18,7 @@ describe("Loft choreography", () => {
         const points = path.getSpacedPoints(120);
         for (const p of points) {
           expect(Number.isFinite(p.x + p.z)).toBe(true);
-          expect(p.x > -1.65 && p.x < 3.6 && p.z > 0.08 && p.z < 3.1).toBe(
+          expect(p.x > -1.65 && p.x < 3.6 && p.z > 0.98 && p.z < 4.0).toBe(
             false
           );
         }

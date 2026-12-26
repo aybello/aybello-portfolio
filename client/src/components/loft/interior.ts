@@ -318,11 +318,11 @@ export function makeInterior(root: T.Group) {
   tree(p, -4.66, -3.414, 1.236);
   tree(p, 5.003, -0.502, 0.839);
   // A low graphite inlay frames the car.
-  box(p, "#8e7965", 1, 0.021, 1.593, 5.51, 0.043, 3.142, 0.037);
-  box(p, "#53625e", 1, 0.052, 1.593, 5.406, 0.052, 3.037, 0.033);
-  for (const z of [0.215, 2.954])
+  box(p, "#8e7965", 1, 0.021, 2.493, 5.51, 0.043, 3.142, 0.037);
+  box(p, "#53625e", 1, 0.052, 2.493, 5.406, 0.052, 3.037, 0.033);
+  for (const z of [1.115, 3.854])
     box(p, "#9ca691", 1, 0.082, z, 5.093, 0.006, 0.022);
-  shade(p, 0.96, 1.58, 5.51, 2.84, 0.089, 0.92);
+  shade(p, 0.96, 2.48, 5.51, 2.84, 0.089, 0.92);
   batch(p);
   return { chair, bedside, glow, sky: view.material as T.MeshBasicMaterial };
 }

@@ -42,7 +42,7 @@ export function makeCoupe(): {
   lights: (power: number) => void;
 } {
   const group = new THREE.Group();
-  group.name = "Crimson GT";
+  group.name = "Red Mercedes-Benz AMG GT";
   const paint = (color: number, roughness: number, metalness = 0) =>
     new THREE.MeshStandardMaterial({
       color,
@@ -562,8 +562,8 @@ export function makeCoupe(): {
       ];
     });
   }
-  // The grille has a deep black surround, parallel polished blades and
-  // compact outboard brake ducts under the lights.
+  // Mercedes-AMG-style vertical grille with a prominent three-pointed star.
+  // Keep the existing chassis dimensions so the walking routes stay clear.
   function grille(w: number, t: number): Point {
     const n = w * (0.622 - 0.067 * t);
     const [x, y, z] = face(1, n, 0.115 + 0.526 * t, 0.003);
@@ -571,16 +571,46 @@ export function makeCoupe(): {
   }
   skin(black, 36, 7, (u, v) => grille(2 * u - 1, v));
   for (const t of [0, 1]) trace(alloy, 0.009, u => grille(u * 2 - 1, t), 30);
-  for (let j = 1; j <= 4; j++) {
+  for (let j = -7; j <= 7; j++) {
     trace(
-      dark,
-      0.006,
-      u => {
-        const [x, y, z] = grille(u * 2 - 1, j / 5);
-        return [x + 0.006, y, z];
+      silver,
+      0.009,
+      t => {
+        const [x, y, z] = grille(j / 8, 0.05 + 0.9 * t);
+        return [x + 0.009, y, z];
       },
-      29
+      8
     );
+  }
+  const [badgeX, badgeY] = grille(0, 0.51);
+  const badgeRadius = 0.121;
+  const badgePoint = (radius: number, angle: number): Point => [
+    badgeX + 0.035,
+    badgeY + radius * cos(angle),
+    radius * sin(angle),
+  ];
+  part(black, new THREE.CircleGeometry(badgeRadius, 32)
+    .rotateY(PI / 2).translate(badgeX + 0.029, badgeY, 0));
+  trace(silver, 0.012, t => badgePoint(badgeRadius, t * circle), 40);
+  for (let spoke = 0; spoke < 3; spoke++) {
+    const angle = spoke * circle / 3;
+    line(silver, 0.014, [badgePoint(0, angle), badgePoint(badgeRadius * 0.92, angle)], 6);
+  }
+  // A small bonnet medallion remains visible from the loft's overhead view.
+  const hoodX = end - 0.32;
+  trace(silver, 0.006, t => {
+    const a = t * circle;
+    const x = hoodX + 0.052 * cos(a);
+    const [, y] = deck(x, 0, 1);
+    return [x, y + 0.012, 0.052 * sin(a)];
+  }, 24);
+  for (let spoke = 0; spoke < 3; spoke++) {
+    const a = spoke * circle / 3;
+    trace(silver, 0.006, t => {
+      const x = hoodX + 0.047 * t * cos(a);
+      const [, y] = deck(x, 0, 1);
+      return [x, y + 0.014, 0.047 * t * sin(a)];
+    }, 5);
   }
   for (const s of [-1, 1]) {
     trace(alloy, 0.009, t => grille(s, t), 5);
