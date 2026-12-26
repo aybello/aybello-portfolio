@@ -1,47 +1,14 @@
-import { useEffect, useState } from "react";
-import {
-  ArrowDownRight,
-  ArrowUpRight,
-  ArrowUp,
-  Pause,
-  Play,
-  Plus,
-} from "lucide-react";
+import { useEffect } from "react";
+import { ArrowDownRight, ArrowUpRight, ArrowUp, Plus } from "lucide-react";
 import WellnessSection from "@/components/WellnessSection";
 import Recognition from "@/components/Recognition";
 import Career from "@/components/Career";
 import VentureStories from "@/components/VentureStories";
-import Waterworks from "@/components/Waterworks";
+import Loft from "@/components/loft/Loft";
 import "./Portfolio.css";
 
 const linkedIn = "https://linkedin.com/in/aybello";
 const email = "abello@echeloninstitute.ca";
-
-function Illustration() {
-  const [paused, setPaused] = useState(
-    () =>
-      typeof window !== "undefined" &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches
-  );
-  return (
-    <figure className="ay-figure" data-paused={paused}>
-      <div className="ay-paper">
-        <Waterworks />
-      </div>
-      <figcaption>
-        <span>Fig. 01</span> Echelon Institute <span aria-hidden="true">/</span>{" "}
-        Water treatment
-        <button
-          type="button"
-          aria-label={paused ? "Play animation" : "Pause animation"}
-          onClick={() => setPaused(!paused)}
-        >
-          {paused ? <Play /> : <Pause />}
-        </button>
-      </figcaption>
-    </figure>
-  );
-}
 
 function Results() {
   return (
@@ -158,7 +125,7 @@ export default function Home() {
               </a>
             </div>
           </div>
-          <Illustration />
+          <Loft />
         </section>
         <Results />
         <section id="work" className="ay-work" aria-labelledby="work-title">
