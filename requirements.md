@@ -8,4 +8,6 @@ Keep the Wellness Line name. Do not introduce ZURI strategy or restore the rejec
 
 The home page must have 3 to 8 relevant meta keywords and a 50 to 160 character meta description. Preserve keyboard access, reduced-motion support, pause controls and mobile layouts.
 
+The hero uses the interactive loft supplied in PR #2, with desk, bench press, pull-up and bed stations, camera rotation and reset, pause/play and a static fallback. Support keyboard camera rotation, pause when Reduce Motion is enabled during a visit, and stop rendering offscreen. Preserve all existing portfolio copy and gallery assets.
+
 Review the exact PR commit and run TypeScript, build and relevant runtime checks before saving. Canonical Manus main and the legacy GitHub mirror must retain both histories. Automatic publication is enabled in existing project configuration.

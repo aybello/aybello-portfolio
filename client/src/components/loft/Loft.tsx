@@ -18,6 +18,15 @@ export default function Loft() {
   const [selected, setSelected] = useState<number | null>(null);
   const pref = useRef(paused);
   useEffect(() => {
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const sync = () => {
+      if (motion.matches) setPaused(true);
+    };
+    motion.addEventListener("change", sync);
+    sync();
+    return () => motion.removeEventListener("change", sync);
+  }, []);
+  useEffect(() => {
     let alive = true;
     const el = canvas.current!;
     function fail() {
@@ -65,7 +74,17 @@ export default function Loft() {
           ref={canvas}
           className={ready ? "is-ready" : ""}
           role="img"
-          aria-label="Ay moves from his desk to the bench press and pull-up bar, then winds down for the evening. Drag horizontally to turn the loft."
+          tabIndex={ready ? 0 : -1}
+          aria-label="Ay moves from his desk to the bench press and pull-up bar, then winds down for the evening. Drag horizontally or use the left and right arrow keys to turn the loft. Press Home to reset the view."
+          onKeyDown={event => {
+            if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+              event.preventDefault();
+              stage.current?.rotate(event.key === "ArrowLeft" ? -0.12 : 0.12);
+            } else if (event.key === "Home") {
+              event.preventDefault();
+              stage.current?.reset();
+            }
+          }}
         />
       </div>
       <figcaption>

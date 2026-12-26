@@ -217,6 +217,10 @@ export function buildStage(
       else queued = place === at ? null : place;
       update();
     },
+    rotate(amount: number) {
+      aim = T.MathUtils.clamp(aim + amount, 0.11, 1.25);
+      update();
+    },
     reset,
     destroy() {
       disposed = true;
