@@ -8,6 +8,9 @@ describe("Loft choreography", () => {
   const car = new Box3().setFromObject(makeCoupe().group);
   it("rests on the parking pad with the wheels and trim inside its edges", () => {
     expect(car.min.y).toBeCloseTo(0, 4);
+    expect(car.max.x - car.min.x).toBeCloseTo(4.288, 3);
+    expect(car.max.y - car.min.y).toBeCloseTo(1.29, 3);
+    expect(car.max.z - car.min.z).toBeCloseTo(1.85, 3);
     expect(car.min.x).toBeGreaterThan(-2.5);
     expect(car.max.x).toBeLessThan(2.5);
     expect(car.min.z).toBeGreaterThan(-1.263);

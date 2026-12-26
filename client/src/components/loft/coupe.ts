@@ -218,8 +218,8 @@ export function makeCoupe(): {
     [-1.7, 0.8],
     [-1.39, 0.79],
     [-0.78, 0.75],
-    [0.12, 0.775],
-    [0.82, 0.777],
+    [0.12, 0.809],
+    [0.82, 0.795],
     [1.27, 0.746],
     [1.82, 0.693],
     [2.04, 0.641],
@@ -230,9 +230,9 @@ export function makeCoupe(): {
     [-1.96, 0.749],
     [-1.41, 0.877],
     [-1.15, 0.876],
-    [-0.48, 0.828],
-    [0.14, 0.798],
-    [0.77, 0.793],
+    [-0.48, 0.859],
+    [0.14, 0.846],
+    [0.77, 0.827],
     [1.3, 0.858],
     [1.57, 0.837],
     [1.9, 0.737],
@@ -367,13 +367,13 @@ export function makeCoupe(): {
   const cabinX = [-1.53, -0.889, -0.269, 0.51];
   const cabinH = profile([
     [-1.53, spine(-1.53)],
-    [-1.28, 0.934],
-    [-0.95, 1.132],
-    [-0.712, 1.185],
-    [-0.495, 1.203],
-    [-0.33, 1.194],
-    [-0.13, 1.134],
-    [0.179, 0.967],
+    [-1.28, 0.954],
+    [-0.95, 1.187],
+    [-0.712, 1.269],
+    [-0.495, 1.29],
+    [-0.33, 1.273],
+    [-0.13, 1.186],
+    [0.179, 0.994],
     [0.51, spine(0.51)],
   ]);
   function crown(x: number, v: number, s: number): Point {
@@ -381,8 +381,8 @@ export function makeCoupe(): {
     const base = deck(x, (beltWidth(x) / width(x)) * v, s);
     const rise = sin(PI * q);
     const y =
-      cabinH(x) - 0.049 * v * v * rise + (base[1] - spine(x)) * (1 - rise);
-    return [x, y, s * v * (beltWidth(x) - 0.167 * rise)];
+      cabinH(x) - 0.062 * v * v * rise + (base[1] - spine(x)) * (1 - rise);
+    return [x, y, s * v * (beltWidth(x) - 0.172 * rise)];
   }
   function sideWindow(x: number, t: number, s: number): Point {
     const [, , z0] = belt(x, s);
@@ -877,17 +877,6 @@ export function makeCoupe(): {
       new THREE.Float32BufferAttribute(b.pos, 3)
     );
     geometry.setAttribute("normal", new THREE.Float32BufferAttribute(b.nor, 3));
-    // Stretch only between the wheel arches, keeping the tires circular.
-    const position = geometry.getAttribute("position");
-    for (let i = 0; i < position.count; i++) {
-      const x = position.getX(i);
-      position.setX(
-        i,
-        x +
-          0.152 * smooth(x, 0.25, 0.88) -
-          0.103 * (1 - smooth(x, -0.88, -0.43))
-      );
-    }
     geometry.setIndex(b.idx);
     geometry.computeBoundingSphere();
     const mesh = new THREE.Mesh(geometry, finish);
@@ -896,6 +885,11 @@ export function makeCoupe(): {
     mesh.renderOrder = finish === reflection ? 3 : finish.transparent ? 2 : 0;
     group.add(mesh);
   }
+  // Include bumper trim and badges in the original loft car envelope.
+  const size = new THREE.Box3()
+    .setFromObject(group)
+    .getSize(new THREE.Vector3());
+  group.scale.set(4.288 / size.x, 1.29 / size.y, 1.85 / size.z);
   const lights = (power: number) => {
     const p = clamp(power, 0, 1);
     front.emissiveIntensity = 0.43 + p * 4;

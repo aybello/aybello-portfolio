@@ -10,4 +10,6 @@ The home page must have 3 to 8 relevant meta keywords and a 50 to 160 character 
 
 The hero uses the interactive loft supplied in PR #2, with desk, bench press, pull-up and bed stations, camera rotation and reset, pause/play and a static fallback. Support keyboard camera rotation, pause when Reduce Motion is enabled during a visit, and stop rendering offscreen. Preserve all existing portfolio copy and gallery assets.
 
+The loft car has red Mercedes-Benz AMG GT styling, including a vertical chrome grille and three-pointed star emblems. Park it toward the front edge of the room, with its graphite inlay underneath, fully on the floor and clear of the walking paths. Preserve the car dimensions.
+
 Review the exact PR commit and run TypeScript, build and relevant runtime checks before saving. Canonical Manus main and the legacy GitHub mirror must retain both histories. Automatic publication is enabled in existing project configuration.
