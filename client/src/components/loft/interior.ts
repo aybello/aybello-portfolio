@@ -1,3 +1,4 @@
+import { parking } from "./parking";
 import * as T from "three";
 import {
   V,
@@ -318,11 +319,13 @@ export function makeInterior(root: T.Group) {
   tree(p, -4.66, -3.414, 1.236);
   tree(p, 5.003, -0.502, 0.839);
   // A low graphite inlay frames the car.
-  box(p, "#8e7965", 2.4, 0.021, 2.493, 5.51, 0.043, 3.142, 0.037);
-  box(p, "#53625e", 2.4, 0.052, 2.493, 5.406, 0.052, 3.037, 0.033);
-  for (const z of [1.115, 3.854])
-    box(p, "#9ca691", 2.4, 0.082, z, 5.093, 0.006, 0.022);
-  shade(p, 2.36, 2.48, 5.51, 2.84, 0.089, 0.92);
+  const bay = group(p, parking.x, 0, parking.z);
+  bay.rotation.y = parking.yaw;
+  box(bay, "#8e7965", 0, 0.021, 0, 5.08, 0.043, 2.62, 0.037);
+  box(bay, "#53625e", 0, parking.top - 0.026, 0, 5, 0.052, 2.526, 0.033);
+  for (const z of [-1.168, 1.168])
+    box(bay, "#9ca691", 0, parking.top + 0.004, z, 4.587, 0.006, 0.022);
+  shade(bay, 0, 0, 5.29, 2.686, parking.top + 0.009, 0.92);
   batch(p);
   return { chair, bedside, glow, sky: view.material as T.MeshBasicMaterial };
 }

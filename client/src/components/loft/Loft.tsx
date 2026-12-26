@@ -68,7 +68,7 @@ export default function Loft() {
           className="loft-poster"
           hidden={ready}
           src={import.meta.env.BASE_URL + "loft.webp"}
-          alt="Ay’s loft, with a dual-monitor workstation, gym, red coupe and bed"
+          alt="Ay’s loft, with a dual-monitor workstation, gym, red Mercedes-AMG GT and bed"
         />
         <canvas
           ref={canvas}
