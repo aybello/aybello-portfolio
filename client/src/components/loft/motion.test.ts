@@ -16,6 +16,17 @@ describe("Loft choreography", () => {
     expect(car.min.z).toBeGreaterThan(-1.263);
     expect(car.max.z).toBeLessThan(1.263);
   });
+  it("keeps the angled inlay on the floor and leaves an aisle by the bench", () => {
+    // Project the outer corners of the graphite pad onto the floor axes.
+    const cos = Math.abs(Math.cos(parking.yaw));
+    const sin = Math.abs(Math.sin(parking.yaw));
+    const dx = 2.54 * cos + 1.31 * sin;
+    const dz = 2.54 * sin + 1.31 * cos;
+    expect(Math.abs(parking.x) + dx).toBeLessThan(5.38);
+    expect(Math.abs(parking.z) + dz).toBeLessThan(4.26);
+    const benchMatEdge = -3.425 + 3.25 / 2;
+    expect(parking.x - dx - benchMatEdge).toBeGreaterThan(1);
+  });
   it("connects all twelve paths to standing poses and keeps clear of the car", () => {
     const clearance = car.clone().expandByScalar(0.3);
     for (let from = 0; from < holds.length; from++) {
