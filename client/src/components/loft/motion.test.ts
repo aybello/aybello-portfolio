@@ -1,3 +1,4 @@
+import { parking } from "./parking";
 import { describe, it, expect } from "vitest";
 import { activity, holds, rack, route, walking } from "./motion";
 
@@ -18,9 +19,12 @@ describe("Loft choreography", () => {
         const points = path.getSpacedPoints(120);
         for (const p of points) {
           expect(Number.isFinite(p.x + p.z)).toBe(true);
-          expect(p.x > -1.65 && p.x < 3.6 && p.z > 0.08 && p.z < 3.1).toBe(
-            false
-          );
+          const dx = p.x - parking.x,
+            dz = p.z - parking.z;
+          const u = dx * Math.cos(parking.yaw) - dz * Math.sin(parking.yaw);
+          const v = dx * Math.sin(parking.yaw) + dz * Math.cos(parking.yaw);
+          // Add shoulder clearance around the 4.25 m by 1.85 m body.
+          expect(Math.abs(u) < 2.425 && Math.abs(v) < 1.225).toBe(false);
         }
       }
     }

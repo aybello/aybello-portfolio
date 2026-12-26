@@ -1,0 +1,2 @@
+// Keep the inlay, contact shadow and car together in the room.
+export const parking = { x: 2.28, z: 1.79, yaw: 0.055, top: 0.078 };

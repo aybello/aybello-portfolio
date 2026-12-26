@@ -1,3 +1,4 @@
+import { parking } from "./parking";
 import * as T from "three";
 import { makeCoupe } from "./coupe";
 import { makeGym } from "./gym";
@@ -52,8 +53,8 @@ export function buildStage(
     gym = makeGym(root),
     person = makeFigure(root),
     car = makeCoupe();
-  car.group.position.set(0.977, 0.097, 1.559);
-  car.group.rotation.y = -0.095;
+  car.group.position.set(parking.x, parking.top, parking.z);
+  car.group.rotation.y = parking.yaw;
   root.add(car.group);
   const sunDay = new T.Color(0xffedcd),
     sunNight = new T.Color(0xb2c3f3);
