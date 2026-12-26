@@ -1,9 +1,20 @@
+import { Box3 } from "three";
+import { makeCoupe } from "./coupe";
 import { parking } from "./parking";
 import { describe, it, expect } from "vitest";
 import { activity, holds, rack, route, walking } from "./motion";
 
 describe("Loft choreography", () => {
+  const car = new Box3().setFromObject(makeCoupe().group);
+  it("rests on the parking pad with the wheels and trim inside its edges", () => {
+    expect(car.min.y).toBeCloseTo(0, 4);
+    expect(car.min.x).toBeGreaterThan(-2.5);
+    expect(car.max.x).toBeLessThan(2.5);
+    expect(car.min.z).toBeGreaterThan(-1.263);
+    expect(car.max.z).toBeLessThan(1.263);
+  });
   it("connects all twelve paths to standing poses and keeps clear of the car", () => {
+    const clearance = car.clone().expandByScalar(0.3);
     for (let from = 0; from < holds.length; from++) {
       for (let to = 0; to < holds.length; to++) {
         if (from === to) continue;
@@ -23,8 +34,12 @@ describe("Loft choreography", () => {
             dz = p.z - parking.z;
           const u = dx * Math.cos(parking.yaw) - dz * Math.sin(parking.yaw);
           const v = dx * Math.sin(parking.yaw) + dz * Math.cos(parking.yaw);
-          // Add shoulder clearance around the 4.25 m by 1.85 m body.
-          expect(Math.abs(u) < 2.425 && Math.abs(v) < 1.225).toBe(false);
+          expect(
+            u > clearance.min.x &&
+              u < clearance.max.x &&
+              v > clearance.min.z &&
+              v < clearance.max.z
+          ).toBe(false);
         }
       }
     }

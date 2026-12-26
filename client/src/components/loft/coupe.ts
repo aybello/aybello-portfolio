@@ -1,3 +1,4 @@
+import { finishCar } from "./automotive";
 import * as THREE from "three";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
 
@@ -42,7 +43,7 @@ export function makeCoupe(): {
   lights: (power: number) => void;
 } {
   const group = new THREE.Group();
-  group.name = "Crimson GT";
+  group.name = "Mercedes-AMG GT";
   const paint = (color: number, roughness: number, metalness = 0) =>
     new THREE.MeshStandardMaterial({
       color,
@@ -52,13 +53,16 @@ export function makeCoupe(): {
     });
 
   const lacquer = new THREE.MeshPhysicalMaterial({
-    color: 0xe3101c,
+    color: 0xe61019,
     roughness: 0.23,
     metalness: 0.16,
     clearcoat: 1,
     clearcoatRoughness: 0.16,
     side: THREE.DoubleSide,
   });
+  const chrome = paint(0xfafafa, 0.24, 0.27);
+  chrome.emissive.setHex(0x373838);
+  const carbonRoof = paint(0x151c22, 0.17, 0.26);
   const edge = paint(0x78111c, 0.35, 0.25);
   const silver = paint(0xd5d6ce, 0.22, 0.65);
   const alloy = paint(0x71767b, 0.34, 0.54);
@@ -75,11 +79,11 @@ export function makeCoupe(): {
   glass.forceSinglePass = true;
   const reflection = paint(0xd7e2de, 0.2);
   reflection.transparent = true;
-  reflection.opacity = 0.1;
+  reflection.opacity = 0.026;
   reflection.depthWrite = false;
   reflection.forceSinglePass = true;
 
-  const front = paint(0x8ea2aa, 0.18, 0.23);
+  const front = paint(0xa5bac8, 0.18, 0.23);
   const rear = paint(0x9e1111, 0.19, 0.16);
   const amber = paint(0xff8326, 0.2, 0.12);
   front.emissive.setHex(0xe5f6ff);
@@ -191,22 +195,22 @@ export function makeCoupe(): {
     );
   }
 
-  // The tail lamps and grille project an additional 44 mm in total.
+  // The body and glazing use these common stations along the chassis.
   const end = 2.103;
   const axle = 1.303;
   const hubY = 0.355;
   const width = profile([
     [-end, 0.724],
     [-1.91, 0.848],
-    [-1.44, 0.925],
-    [-1.2, 0.92],
+    [-1.44, 0.951],
+    [-1.2, 0.944],
     [-0.48, 0.85],
     [0.25, 0.834],
     [0.88, 0.876],
-    [1.32, 0.908],
-    [1.75, 0.86],
-    [2.02, 0.778],
-    [end, 0.717],
+    [1.32, 0.94],
+    [1.75, 0.922],
+    [2.02, 0.871],
+    [end, 0.846],
   ]);
   const spine = profile([
     [-end, 0.676],
@@ -214,26 +218,26 @@ export function makeCoupe(): {
     [-1.7, 0.8],
     [-1.39, 0.79],
     [-0.78, 0.75],
-    [0.12, 0.71],
-    [0.9, 0.77],
-    [1.27, 0.736],
-    [1.82, 0.638],
-    [2.04, 0.568],
-    [end, 0.493],
+    [0.12, 0.775],
+    [0.82, 0.777],
+    [1.27, 0.746],
+    [1.82, 0.693],
+    [2.04, 0.641],
+    [end, 0.608],
   ]);
   const ridge = profile([
     [-end, 0.647],
     [-1.96, 0.749],
-    [-1.41, 0.846],
-    [-1.15, 0.846],
-    [-0.48, 0.761],
-    [0.14, 0.747],
-    [0.77, 0.777],
-    [1.3, 0.83],
-    [1.57, 0.79],
-    [1.9, 0.666],
-    [2.06, 0.56],
-    [end, 0.477],
+    [-1.41, 0.877],
+    [-1.15, 0.876],
+    [-0.48, 0.828],
+    [0.14, 0.798],
+    [0.77, 0.793],
+    [1.3, 0.858],
+    [1.57, 0.837],
+    [1.9, 0.737],
+    [2.06, 0.644],
+    [end, 0.61],
   ]);
   // Corners retreat in plan rather than terminating at a flat transverse cut.
   function plan(x: number, w: number) {
@@ -241,7 +245,7 @@ export function makeCoupe(): {
       x -
       Math.sign(x) *
         smooth(abs(x), 1.69, end) *
-        (x > 0 ? 0.171 : 0.123) *
+        (x > 0 ? 0.227 : 0.142) *
         pow(w, 3.4)
     );
   }
@@ -258,9 +262,9 @@ export function makeCoupe(): {
     return [plan(x, w), h, sign * width(x) * w];
   }
   function sill(x: number) {
-    return 0.17 + 0.044 * smooth(abs(x), 1.65, end);
+    return 0.116 + 0.042 * smooth(abs(x), 1.65, end);
   }
-  const arch = 0.398;
+  const arch = 0.378;
   function opening(x: number) {
     const d = abs(abs(x) - axle);
     if (d > arch + 1e-7) return sill(x);
@@ -288,14 +292,14 @@ export function makeCoupe(): {
   for (const s of [-1, 1]) {
     for (const [a, b] of [
       [-end, -1.53],
-      [0.86, end],
+      [0.51, end],
     ]) {
       skin(lacquer, 32, 20, (u, v) => deck(lerp(a, b, u), 0.936 * v, s));
     }
     // The cockpit is open under the glass, with the shoulder spanning
     // from the perimeter of the cabin to the top of the door skin.
     skin(lacquer, 66, 13, (u, v) => {
-      const x = lerp(-1.53, 0.86, u);
+      const x = lerp(-1.53, 0.51, u);
       return deck(x, lerp(beltWidth(x) / width(x), 0.936, v), s);
     });
     const lower = (x: number, v: number) => {
@@ -336,14 +340,14 @@ export function makeCoupe(): {
       const x = lerp(-0.91, 0.9, u);
       return [
         x,
-        0.147 + v * 0.046,
+        0.112 + v * 0.046,
         s * (width(x) * 0.884 + 0.031 * sin(v * PI)),
       ];
     });
     trace(
       silver,
       0.009,
-      t => [lerp(-0.84, 0.84, t), 0.164, s * (0.805 - 0.027 * sin(PI * t))],
+      t => [lerp(-0.84, 0.84, t), 0.126, s * (0.789 - 0.027 * sin(PI * t))],
       28
     );
   }
@@ -351,34 +355,34 @@ export function makeCoupe(): {
 
   function beltWidth(x: number) {
     return (
-      0.632 +
-      0.071 * sin(PI * clamp((x + 1.53) / 2.39, 0, 1)) -
-      0.017 * smooth(x, 0.5, 0.86)
+      0.652 +
+      0.082 * sin(PI * clamp((x + 1.53) / 2.04, 0, 1)) -
+      0.019 * smooth(x, 0.27, 0.51)
     );
   }
   function belt(x: number, s: number): Point {
     return deck(x, beltWidth(x) / width(x), s);
   }
   // The bonnet and hatch close against the bowed base of each windshield.
-  const cabinX = [-1.53, -0.72, 0.04, 0.86];
+  const cabinX = [-1.53, -0.889, -0.269, 0.51];
   const cabinH = profile([
     [-1.53, spine(-1.53)],
-    [-1.31, 0.93],
-    [-0.93, 1.151],
-    [-0.62, 1.249],
-    [-0.29, 1.29],
-    [-0.01, 1.271],
-    [0.18, 1.193],
-    [0.51, 0.99],
-    [0.86, spine(0.86)],
+    [-1.28, 0.934],
+    [-0.95, 1.132],
+    [-0.712, 1.185],
+    [-0.495, 1.203],
+    [-0.33, 1.194],
+    [-0.13, 1.134],
+    [0.179, 0.967],
+    [0.51, spine(0.51)],
   ]);
   function crown(x: number, v: number, s: number): Point {
-    const q = (x + 1.53) / 2.39;
+    const q = (x + 1.53) / 2.04;
     const base = deck(x, (beltWidth(x) / width(x)) * v, s);
     const rise = sin(PI * q);
     const y =
-      cabinH(x) - 0.058 * v * v * rise + (base[1] - spine(x)) * (1 - rise);
-    return [x, y, s * v * (beltWidth(x) - 0.135 * rise)];
+      cabinH(x) - 0.049 * v * v * rise + (base[1] - spine(x)) * (1 - rise);
+    return [x, y, s * v * (beltWidth(x) - 0.167 * rise)];
   }
   function sideWindow(x: number, t: number, s: number): Point {
     const [, , z0] = belt(x, s);
@@ -394,7 +398,7 @@ export function makeCoupe(): {
       const a = cabinX[j],
         b = cabinX[j + 1];
       const pane = (u: number, v: number) => crown(lerp(a, b, u), v, s);
-      skin(j === 1 ? lacquer : glass, 24, 13, pane);
+      skin(j === 1 ? carbonRoof : glass, 24, 13, pane);
       if (j !== 1) {
         for (const u of [0, 1]) trace(dark, 0.012, t => pane(u, t), 14);
         // Subtle bright reflected skylight along the upper curve of the glass.
@@ -404,16 +408,16 @@ export function makeCoupe(): {
         });
       }
     }
-    skin(glass, 36, 7, (u, v) => sideWindow(lerp(-1.15, 0.86, u), v, s));
+    skin(glass, 36, 7, (u, v) => sideWindow(lerp(-1.15, 0.51, u), v, s));
     skin(lacquer, 16, 8, (u, v) => sideWindow(lerp(-1.53, -1.15, u), v, s));
-    trace(lacquer, 0.038, t => sideWindow(-1.15, t, s), 10);
-    trace(dark, 0.021, t => sideWindow(-0.69, t, s), 9);
-    trace(silver, 0.012, t => belt(lerp(-1.15, 0.86, t), s), 40);
+    trace(lacquer, 0.015, t => sideWindow(-1.15, t, s), 10);
+    trace(dark, 0.021, t => sideWindow(-0.705, t, s), 9);
+    trace(silver, 0.012, t => belt(lerp(-1.15, 0.51, t), s), 40);
     trace(edge, 0.009, t => belt(lerp(-1.53, -1.15, t), s), 10);
-    trace(dark, 0.017, t => crown(lerp(-1.53, 0.86, t), 1, s), 48);
-    trace(lacquer, 0.024, t => crown(lerp(-1.53, 0.86, t), 0.959, s), 48);
+    trace(dark, 0.014, t => crown(lerp(-1.53, 0.51, t), 1, s), 48);
+    trace(lacquer, 0.019, t => crown(lerp(-1.53, 0.51, t), 0.959, s), 48);
     // Door shut lines continue over the rolled shoulder onto the sill.
-    for (const x0 of [-0.68, 0.7]) {
+    for (const x0 of [-0.71, 0.411]) {
       const x1 = x0 * 0.87;
       trace(
         dark,
@@ -442,23 +446,33 @@ export function makeCoupe(): {
       6
     );
     line(silver, 0.009, [panel(-0.54, 0.85, s), panel(-0.38, 0.85, s)], 4);
-    trace(edge, 0.006, t => deck(lerp(0.91, 2.025, t), 0.6 - 0.16 * t, s), 25);
+    trace(
+      edge,
+      0.006,
+      t => deck(lerp(0.553, 2.002, t), 0.716 - 0.255 * t, s),
+      25
+    );
     trace(edge, 0.005, t => deck(lerp(-1.57, -2.02, t), 0.69 - 0.1 * t, s), 12);
-    trace(lacquer, 0.014, t => deck(lerp(0.93, 1.9, t), 0.73 - 0.18 * t, s), 26);
+    trace(
+      lacquer,
+      0.014,
+      t => deck(lerp(0.93, 1.9, t), 0.73 - 0.18 * t, s),
+      26
+    );
     // Low swan-neck mirrors, two-tone caps and reflective inner faces.
     line(
       dark,
       0.022,
       [
-        [0.494, 0.808, s * 0.686],
-        [0.502, 0.866, s * 0.779],
-        [0.489, 0.884, s * 0.823],
+        [0.237, 0.823, s * 0.686],
+        [0.255, 0.87, s * 0.779],
+        [0.241, 0.884, s * 0.823],
       ],
       9
     );
-    pad(dark, [0.47, 0.887, s * 0.834], [0.13, 0.076, 0.179], 0.037);
-    pad(lacquer, [0.482, 0.913, s * 0.834], [0.129, 0.058, 0.182], 0.028);
-    pad(alloy, [0.402, 0.892, s * 0.835], [0.012, 0.052, 0.136], 0.006);
+    pad(dark, [0.226, 0.887, s * 0.834], [0.13, 0.076, 0.179], 0.037);
+    pad(lacquer, [0.238, 0.913, s * 0.834], [0.129, 0.058, 0.182], 0.028);
+    pad(alloy, [0.158, 0.892, s * 0.835], [0.012, 0.052, 0.136], 0.006);
 
     // Seats with raised bolsters, rear shell, saddle piping and separate headrests.
     const z = s * 0.323;
@@ -466,7 +480,7 @@ export function makeCoupe(): {
     pad(leather, [-0.253, 0.683, z], [0.184, 0.556, 0.445], 0.083, -0.21);
     pad(insert, [-0.173, 0.672, z], [0.046, 0.432, 0.231], 0.021, -0.21);
     pad(leather, [-0.059, 0.47, z], [0.56, 0.126, 0.465], 0.052);
-    pad(leather, [-0.352, 1.008, z], [0.16, 0.189, 0.285], 0.066, -0.17);
+    pad(leather, [-0.403, 0.985, z], [0.16, 0.189, 0.285], 0.066, -0.17);
     for (const dz of [-0.155, 0.155]) {
       line(
         thread,
@@ -503,16 +517,16 @@ export function makeCoupe(): {
       dark,
       0.032,
       [
-        [0.54, 0.75, 0],
-        [0.45, 0.741, s * 0.47],
-        [0.38, 0.724, s * 0.617],
+        [0.42, 0.702, 0],
+        [0.325, 0.7, s * 0.47],
+        [0.297, 0.683, s * 0.617],
       ],
       18
     );
   }
   pad(dark, [-0.188, 0.415, 0], [2.45, 0.225, 1.21], 0.052);
   pad(dark, [-0.97, 0.639, 0], [0.974, 0.197, 1.237], 0.062);
-  pad(dark, [0.604, 0.62, 0], [0.442, 0.234, 1.195], 0.055);
+  pad(dark, [0.389, 0.597, 0], [0.442, 0.234, 1.195], 0.055);
   pad(leather, [0.046, 0.554, 0], [0.794, 0.137, 0.159], 0.041);
   pad(dark, [0.16, 0.626, 0], [0.264, 0.036, 0.105], 0.016);
   pad(silver, [0.214, 0.661, 0], [0.084, 0.06, 0.056], 0.021);
@@ -522,21 +536,17 @@ export function makeCoupe(): {
     steering
       .rotateY(PI / 2)
       .rotateZ(-0.25)
-      .translate(0.337, 0.789, -0.319)
+      .translate(0.115, 0.75, -0.319)
   );
-  pad(dark, [0.349, 0.786, -0.319], [0.056, 0.084, 0.092], 0.023);
+  pad(dark, [0.127, 0.747, -0.319], [0.056, 0.084, 0.092], 0.023);
   for (let i = 0; i < 3; i++) {
     const a = (circle * i) / 3;
     line(
       alloy,
       0.01,
       [
-        [0.349, 0.786, -0.319],
-        [
-          0.337 + 0.03 * sin(a),
-          0.789 + 0.123 * sin(a),
-          -0.319 + 0.124 * cos(a),
-        ],
+        [0.127, 0.747, -0.319],
+        [0.115 + 0.03 * sin(a), 0.75 + 0.123 * sin(a), -0.319 + 0.124 * cos(a)],
       ],
       4
     );
@@ -553,79 +563,196 @@ export function makeCoupe(): {
   }
   for (const direction of [-1, 1]) {
     skin(lacquer, 46, 14, (u, v) => face(direction, u * 2 - 1, v));
-    skin(dark, 42, 3, (u, v) => {
-      const [x, y, z] = face(direction, u * 2 - 1, 0);
+    if (direction < 0)
+      skin(dark, 42, 3, (u, v) => {
+        const [x, y, z] = face(direction, u * 2 - 1, 0);
+        return [
+          x - direction * (0.004 + 0.05 * v),
+          y - 0.057 * v,
+          z * (1 + 0.047 * v),
+        ];
+      });
+  }
+  // The three tapered spokes are radial in the local plane of each badge.
+  function star(center: Point, normal: Point, radius: number) {
+    const axis = vec(normal).normalize();
+    const right = new THREE.Vector3(0, 0, 1);
+    if (Math.abs(axis.z) > 0.9) right.set(1, 0, 0);
+    right.addScaledVector(axis, -right.dot(axis)).normalize();
+    const up = right.clone().cross(axis);
+    if (up.y < 0) up.negate();
+    const point = (r: number, a: number, h: number): Point =>
+      vec(center)
+        .addScaledVector(axis, h * radius)
+        .addScaledVector(up, r * radius * cos(a))
+        .addScaledVector(right, r * radius * sin(a))
+        .toArray() as Point;
+    const rot = new THREE.Quaternion().setFromUnitVectors(
+      new THREE.Vector3(0, 0, 1),
+      axis
+    );
+    part(
+      black,
+      new THREE.CircleGeometry(radius * 1.045, 40)
+        .applyQuaternion(rot)
+        .translate(...center)
+    );
+    part(
+      chrome,
+      new THREE.TorusGeometry(radius, 0.075 * radius, 8, 40)
+        .applyQuaternion(rot)
+        .translate(...point(0, 0, 0.066))
+    );
+    for (let i = 0; i < 3; i++) {
+      const a = (i * circle) / 3;
+      for (const side of [-1, 1])
+        skin(chrome, 2, 2, (u, v) => {
+          const tip = point(0.996, a, 0.116);
+          const base = point(
+            0.172 * (1 - v),
+            a + (side * PI) / 2,
+            0.119 + 0.087 * v
+          );
+          return vec(base).lerp(vec(tip), u).toArray() as Point;
+        });
+    }
+  }
+
+  // A compact rounded grille sits between two recessed brake ducts.
+  function grille(w: number, t: number, depth = 0): Point {
+    const n = w * (0.665 - 0.126 * t) * (1 - 0.104 * pow(2 * t - 1, 6));
+    const [x, y, z] = face(1, n, 0.147 + 0.663 * t, 0.009);
+    return [
+      x + 0.011 * sin(PI * t) + depth,
+      y + 0.021 * pow(w, 4) * (0.3 - t),
+      z,
+    ];
+  }
+  skin(black, 48, 12, (u, v) => grille(2 * u - 1, v));
+  for (const t of [0, 1]) trace(alloy, 0.007, u => grille(2 * u - 1, t), 40);
+  for (let j = -6; j <= 6; j++) {
+    trace(silver, 0.006, t => grille(j * 0.147, t, 0.008), 16);
+  }
+  const [, mid] = grille(0, 0.538);
+  part(
+    black,
+    new THREE.CylinderGeometry(0.111, 0.111, 0.042, 36)
+      .rotateZ(PI / 2)
+      .translate(end + 0.021, mid, 0)
+  );
+  star([end + 0.041, mid, 0], [1, 0.021, 0], 0.108);
+  const [badgeX, badgeY] = deck(1.975, 0, 1);
+  star([badgeX, badgeY + 0.009, 0], [0.3, 1, 0], 0.035);
+  star([-end - 0.011, 0.526, 0], [-1, 0, 0], 0.053);
+  for (const s of [-1, 1]) {
+    trace(alloy, 0.006, t => grille(s, t), 16);
+    const duct: Surface = (u, v) => {
+      const t = 0.061 + 0.458 * v + u * 0.054;
+      const n =
+        0.682 + 0.308 * u - 0.028 * v + (0.5 - u) * 0.14 * pow(2 * v - 1, 6);
+      return face(1, s * n, t, 0.012);
+    };
+    skin(black, 20, 8, duct);
+    for (const h of [0.24, 0.51, 0.78]) trace(dark, 0.012, t => duct(t, h), 12);
+    trace(alloy, 0.007, t => duct(t, 0.032), 12);
+    skin(dark, 36, 3, (u, v) => {
+      const [x, y, z] = face(1, s * u, 0);
       return [
-        x - direction * (0.004 + 0.05 * v),
-        y - 0.057 * v,
-        z * (1 + 0.047 * v),
+        x + (0.031 + 0.042 * u) * (1 - v),
+        y - 0.046 * (1 - v),
+        z * (1 + 0.072 * (1 - v)),
       ];
     });
-  }
-  // The grille has a deep black surround, parallel polished blades and
-  // compact outboard brake ducts under the lights.
-  function grille(w: number, t: number): Point {
-    const n = w * (0.622 - 0.067 * t);
-    const [x, y, z] = face(1, n, 0.115 + 0.526 * t, 0.003);
-    return [x, y + 0.021 * pow(w, 6) * (0.5 - t), z];
-  }
-  skin(black, 36, 7, (u, v) => grille(2 * u - 1, v));
-  for (const t of [0, 1]) trace(alloy, 0.009, u => grille(u * 2 - 1, t), 30);
-  for (let j = 1; j <= 4; j++) {
     trace(
-      dark,
-      0.006,
-      u => {
-        const [x, y, z] = grille(u * 2 - 1, j / 5);
-        return [x + 0.006, y, z];
+      alloy,
+      0.008,
+      t => {
+        const [x, y, z] = face(1, s * t, 0);
+        return [x + 0.031 + 0.042 * t, y - 0.045, z * 1.072];
       },
-      29
+      32
     );
-  }
-  for (const s of [-1, 1]) {
-    trace(alloy, 0.009, t => grille(s, t), 5);
-    skin(dark, 10, 5, (u, v) =>
-      face(1, s * (0.69 + u * 0.215 - 0.021 * v), 0.15 + 0.356 * v, 0.005)
-    );
-    for (const t of [0.247, 0.365]) {
-      trace(alloy, 0.005, u => face(1, s * (0.704 + u * 0.177), t, 0.011), 6);
-    }
-    // Swept headlamp pockets sit on top of the nose and return around
-    // its corners. Two thin LED signatures share a dark graphite bezel.
-    const lamp: Surface = (u, v) => {
-      const x = end - 0.018 - 0.226 * u - 0.087 * v;
-      const w = 0.477 + 0.394 * u + 0.008 * v;
-      const [a, y, z] = deck(x, w, s);
-      return [a + 0.004, y + 0.008, z];
+    skin(dark, 14, 3, (u, v) => {
+      const z = face(1, s, 0)[2];
+      const [a, b, c] = panel(end - 0.358 * u, 0, s);
+      const lip = (1 - u) * (1 - v);
+      return [a + 0.073 * lip, b - 0.046 * lip, c + z * 0.072 * lip];
+    });
+    // Wrap each lens continuously from the bumper up over the fender.
+    const lamp = (u: number, v: number, offset = 0): Point => {
+      const r = 0.954 * (2 * u - 1);
+      const b = sqrt(1 - r * r);
+      const nose = -0.032 + 0.137 * pow(u, 2.73);
+      const d = nose + (v - 0.424) * b * (0.218 + 0.007 * u);
+      const w = 0.59 + 0.399 * u - 0.022 * v;
+      const blend = smooth(d, -0.05, 0.071);
+      const facePoint = face(1, s * w, 1 + Math.min(d, 0) / 0.454);
+      const deckPoint = deck(end - Math.max(0, d), w * 0.936, s);
+      const [x, y, z] = d < 0 ? facePoint : deckPoint;
+      return [
+        x + (0.014 + offset) * (1.0 - 0.56 * blend),
+        y + (0.012 + offset) * (0.35 + 0.65 * blend),
+        z + s * (0.005 + offset * 0.28),
+      ];
     };
-    skin(dark, 22, 6, lamp);
-    for (const t of [0.2, 0.69]) {
-      trace(
-        front,
-        t < 0.5 ? 0.012 : 0.007,
-        u => {
-          const [x, y, z] = lamp(0.035 + 0.924 * u, t);
-          return [x + 0.001, y + 0.008, z];
-        },
-        15
+    skin(black, 40, 16, lamp);
+    for (const v of [0, 1]) trace(alloy, 0.005, u => lamp(u, v, 0.003), 40);
+    for (const u of [0.286, 0.578]) {
+      skin(alloy, 6, 4, (a, b) =>
+        lamp(u + 0.173 * (a - 0.5), 0.219 + 0.378 * b, 0.005)
+      );
+      skin(front, 6, 4, (a, b) =>
+        lamp(u + 0.125 * (a - 0.5), 0.308 + 0.204 * b, 0.011)
       );
     }
     trace(
-      amber,
-      0.009,
-      t => {
-        const [x, y, z] = lamp(0.965, t);
-        return [x, y + 0.005, z];
-      },
-      5
+      front,
+      0.012,
+      u => lamp(0.035 + 0.904 * u, 0.772 + 0.082 * sin(u * PI), 0.012),
+      36
     );
-    // A second blade on the leading face is visible at street level.
     trace(
       front,
-      0.011,
-      t => face(1, s * (0.47 + 0.425 * t), 0.805 + 0.021 * t, 0.01),
-      12
+      0.01,
+      t => lamp(0.925 - 0.088 * t, 0.77 - 0.657 * t, 0.012),
+      13
     );
+    trace(front, 0.007, t => lamp(0.841 - 0.717 * t, 0.113, 0.012), 22);
+    trace(amber, 0.007, t => lamp(0.984, t, 0.004), 6);
+    // The two power domes and louvres follow the bonnet curvature.
+    skin(lacquer, 32, 8, (u, v) => {
+      const [x, y, z] = deck(0.61 + 1.188 * u, 0.148 + 0.261 * v, s);
+      return [
+        x,
+        y + 0.003 + 0.039 * pow(sin(u * PI), 0.77) * pow(sin(v * PI), 1.1),
+        z,
+      ];
+    });
+    skin(black, 16, 5, (u, v) => {
+      const [x, y, z] = deck(1.005 + 0.394 * u, 0.447 + 0.068 * v, s);
+      return [x, y + 0.008, z];
+    });
+    for (let i = 1; i <= 5; i++)
+      trace(
+        alloy,
+        0.007,
+        t => {
+          const [x, y, z] = deck(1.005 + 0.064 * i, 0.447 + 0.068 * t, s);
+          return [x, y + 0.014, z];
+        },
+        6
+      );
+    // Fender gills, black insert and polished horizontal fin.
+    const vent: Surface = (u, v) => {
+      const [x, y, z] = panel(
+        0.483 + 0.36 * u + 0.034 * (1 - v),
+        0.63 + 0.112 * v + u * (0.074 * v - 0.053),
+        s
+      );
+      return [x, y, z + 0.008 * s];
+    };
+    skin(black, 14, 5, vent);
+    trace(silver, 0.007, t => vent(0.076 + 0.9 * t, 0.582), 12);
     const tail: Surface = (u, v) =>
       face(-1, s * (0.045 + 0.866 * u), 0.683 + 0.203 * v, 0.006);
     skin(dark, 19, 4, tail);
@@ -671,7 +798,7 @@ export function makeCoupe(): {
   // lip, brake rotor and forked spokes are all visible through the arch.
   for (const s of [-1, 1]) {
     for (const x of [-axle, axle]) {
-      const tireZ = x < 0 ? 0.78 : 0.77;
+      const tireZ = x < 0 ? 0.81 : 0.8;
       const outer = tireZ + 0.13;
       const at = (r: number, a: number, z: number): Point => [
         x + r * cos(a),
@@ -696,8 +823,8 @@ export function makeCoupe(): {
       });
       disc(black, at(0, 0, tireZ - 0.04), 0.253, 0.175);
       rim(rubber, at(0, 0, outer), 0.288, 0.005, 42);
-      rim(alloy, at(0, 0, outer - 0.016), 0.247, 0.015, 44);
-      rim(silver, at(0, 0, outer), 0.246, 0.007, 44);
+      rim(alloy, at(0, 0, outer - 0.016), 0.252, 0.014, 44);
+      rim(silver, at(0, 0, outer), 0.26, 0.006, 44);
       disc(alloy, at(0, 0, outer - 0.068), 0.198, 0.028);
       disc(dark, at(0, 0, outer - 0.052), 0.097, 0.025);
       for (let j = 0; j < 18; j++) {
@@ -712,7 +839,7 @@ export function makeCoupe(): {
       pad(
         leather,
         [x - 0.155, hubY + 0.028, s * (outer - 0.039)],
-        [0.07, 0.168, 0.034],
+        [0.07, 0.185, 0.034],
         0.016,
         -0.13
       );
@@ -723,23 +850,23 @@ export function makeCoupe(): {
           const spoke: Surface = (u, v) => {
             const theta =
               angle +
-              fork * (0.042 + 0.29 * u * u) +
+              fork * (0.042 + 0.213 * u * u) +
               0.078 * u +
               0.5 * (v - 0.5) * (0.53 - 0.28 * u);
             return at(
-              0.044 + 0.192 * u,
+              0.044 + 0.206 * u,
               theta,
               outer - 0.018 + 0.015 * u - 0.007 * pow(2 * v - 1, 2)
             );
           };
-          skin(silver, 8, 3, spoke);
-          trace(alloy, 0.006, t => spoke(t, fork > 0 ? 1 : 0), 8);
+          skin(alloy, 8, 3, spoke);
+          trace(silver, 0.006, t => spoke(t, fork > 0 ? 1 : 0), 8);
         }
         disc(dark, at(0.043, angle + 0.52, outer + 0.001), 0.009, 0.009, 8);
       }
       disc(alloy, at(0, 0, outer - 0.009), 0.061, 0.018, 18);
       disc(dark, at(0, 0, outer + 0.001), 0.031, 0.009, 18);
-      rim(silver, at(0, 0, outer + 0.006), 0.03, 0.004, 20);
+      star(at(0, 0, outer + 0.009), [0, 0, s], 0.038);
     }
   }
 
@@ -750,6 +877,17 @@ export function makeCoupe(): {
       new THREE.Float32BufferAttribute(b.pos, 3)
     );
     geometry.setAttribute("normal", new THREE.Float32BufferAttribute(b.nor, 3));
+    // Stretch only between the wheel arches, keeping the tires circular.
+    const position = geometry.getAttribute("position");
+    for (let i = 0; i < position.count; i++) {
+      const x = position.getX(i);
+      position.setX(
+        i,
+        x +
+          0.152 * smooth(x, 0.25, 0.88) -
+          0.103 * (1 - smooth(x, -0.88, -0.43))
+      );
+    }
     geometry.setIndex(b.idx);
     geometry.computeBoundingSphere();
     const mesh = new THREE.Mesh(geometry, finish);
@@ -760,10 +898,18 @@ export function makeCoupe(): {
   }
   const lights = (power: number) => {
     const p = clamp(power, 0, 1);
-    front.emissiveIntensity = p * 3.8;
+    front.emissiveIntensity = 0.43 + p * 4;
     rear.emissiveIntensity = p * 2.3;
     amber.emissiveIntensity = p * 1.45;
   };
+  lacquer.name = "paint";
+  chrome.name = "chrome";
+  carbonRoof.name = "roof";
+  glass.name = "glass";
+  alloy.name = "alloy";
+  rubber.name = "rubber";
+  silver.name = "silver";
+  finishCar(group);
   lights(0);
   return { group, lights };
 }

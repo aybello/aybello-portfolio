@@ -320,8 +320,9 @@ export function makeInterior(root: T.Group) {
   tree(p, 5.003, -0.502, 0.839);
   // A low graphite inlay frames the car.
   const bay = group(p, parking.x, 0, parking.z);
-  box(bay, "#8e7965", 0, 0.021, 0, 4.9, 0.043, 2.62, 0.037);
-  box(bay, "#53625e", 0, parking.top - 0.026, 0, 4.81, 0.052, 2.526, 0.033);
+  bay.rotation.y = parking.yaw;
+  box(bay, "#8e7965", 0, 0.021, 0, 5.08, 0.043, 2.62, 0.037);
+  box(bay, "#53625e", 0, parking.top - 0.026, 0, 5, 0.052, 2.526, 0.033);
   for (const z of [-1.168, 1.168])
     box(bay, "#9ca691", 0, parking.top + 0.004, z, 4.587, 0.006, 0.022);
   shade(bay, 0, 0, 5.29, 2.686, parking.top + 0.009, 0.92);
